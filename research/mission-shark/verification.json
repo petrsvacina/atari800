@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-22",
+  "scope": "Local native port; no catalog, Git or production mutation",
+  "suite": "python3 tools/test_shark.py",
+  "result": "PASS",
+  "moduleChecks": "deno check mission-shark/app.mjs; Python py_compile passed",
+  "counts": {
+    "player": 5200,
+    "weapons": 4200,
+    "enemies": 2000,
+    "items": 748,
+    "hud": 1400,
+    "mainLoops": 300,
+    "roomTransitions": 432,
+    "demoLoops": 1800,
+    "maps": 144,
+    "fullNativeScanouts": 2,
+    "spriteCompositions": 624,
+    "soundScenarios": 68,
+    "soundVbis": 9309,
+    "pokeyWrites": 70676,
+    "endingFrames": 330
+  },
+  "browser": {
+    "engine": "Microsoft Edge",
+    "url": "http://127.0.0.1:8767/mission-shark/",
+    "observed": [
+      "start",
+      "movement",
+      "shooting",
+      "room 00 to 01",
+      "music/effects option",
+      "pause",
+      "F fullscreen entry and exit",
+      "English interface",
+      "English arcade return"
+    ]
+  },
+  "hashes": {
+    "mission-shark/game.js": "96007cdf2c37bb10dbce555dee34bf6cde92b3dce945614e31d55c5f477cfa26",
+    "mission-shark/assets/data.js": "3af667c30bdcdfdbc94aab9f83bb3efe785b86232e36623fd94d37f943937228",
+    "mission-shark/assets/audio.js": "0e3455c55136ddae2c4cbf6431dff87a30ffab82d551a747b20784b67c474aec",
+    "mission-shark/assets/ending.json": "4bd81ac174db86a74161a9f08d84ba98fa11cb72cbfe523096427ab454754102"
+  },
+  "limits": "See PORTING.md; complete playthrough, CPU/DMA interleaving, RANDOM phase, raster collision timing, real Atari audio, Safari, physical phone and gamepad are unverified."
+}

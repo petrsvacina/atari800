@@ -288,5 +288,43 @@
       "engine.mjs", "objects.mjs", "player.mjs", "raster.mjs", "title-raster.mjs",
       "title.mjs", "vbi.mjs"
     ]
+  },
+  {
+    "id": "mission-shark",
+    "title": "Mission Shark",
+    "description": "Pronikni do podzemní základny, najdi čtyři nádoby s uranem a dones je do centra. Pak zbývá jediné: dostat se včas k vrtulníku.",
+    "genre": "Akční · plošinovka",
+    "players": "1 hráč",
+    "multiplayer": false,
+    "year": "1991",
+    "author": "L.K. Avalon / Zeppelin Games",
+    "controls": "Klávesnice · gamepad · dotyk",
+    "image": "assets/mission-shark.png",
+    "logo": "assets/mission-shark-logo.png",
+    "source": "mission-shark",
+    "featured": false,
+    "i18n": "embedded",
+    "navigation": "embedded",
+    "versionedAssets": [
+      "style.css",
+      "game.js",
+      "assets/data.js",
+      "assets/audio.js",
+      "assets/logo.png"
+    ],
+    "exclude": [
+      "README.md",
+      "*.json",
+      "app.mjs",
+      "audio.mjs",
+      "enemies.mjs",
+      "engine.mjs",
+      "hud.mjs",
+      "items.mjs",
+      "player.mjs",
+      "raster.mjs",
+      "title.mjs",
+      "weapons.mjs"
+    ]
   }
 ]

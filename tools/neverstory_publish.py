@@ -156,6 +156,13 @@ def main():
                                   *['hry/robbo/' + f for f in (
                                       'index.html', 'game.js', 'style.css', 'sound.mjs',
                                       'sound-worklet.mjs', 'wave.mjs', 'assets/data.js', 'assets/logo.png')]}
+    elif kind == 'shark-release':
+        assert set(d['changed']) == {'index.html', 'en/index.html'}
+        assert set(d['added']) == {'assets/mission-shark.png', 'assets/mission-shark-logo.png',
+                                  *['hry/mission-shark/' + f for f in (
+                                      'index.html', 'game.js', 'style.css', 'sound.mjs',
+                                      'sound-worklet.mjs', 'wave.mjs', 'assets/data.js',
+                                      'assets/audio.js', 'assets/logo.png')]}
     else:
         assert kind == 'game-release'
         assert set(d['changed']) == {'index.html', 'en/index.html'}
@@ -190,6 +197,7 @@ def main():
     affected = set(d['added']) | set(d['changed'])
     game_id = ('rescue-on-fractalus' if kind in ('fractalus-release', 'fractalus-logo') else
                'robbo' if kind == 'robbo-release' else
+               'mission-shark' if kind == 'shark-release' else
                'fred' if kind == 'fred-release' else
                'neverending-story-2' if kind == 'neverstory2-release' else
                'shift' if kind in ('shift-release', 'shift-header') else 'neverending-story')

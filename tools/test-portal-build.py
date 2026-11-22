@@ -159,6 +159,23 @@ class PortalTests(unittest.TestCase):
             if resource:
                 self.assertTrue((root / urlparse(resource).path).is_file(), resource)
 
+    def test_shark_publishes_audio_dependencies_and_embedded_navigation(self):
+        root = portal.ROOT / 'dist/hry/mission-shark'
+        page = Page((root / 'index.html').read_text())
+        self.assertIn(('body', {'data-portal-home': '../../'}), page.elements)
+        self.assertEqual({p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()},
+                         {'index.html', 'style.css', 'game.js', 'sound.mjs', 'sound-worklet.mjs',
+                          'wave.mjs', 'assets/data.js', 'assets/audio.js', 'assets/logo.png'})
+        for tag, attrs in page.elements:
+            resource = attrs.get('src') or (attrs.get('href') if tag == 'link' else None)
+            if resource:
+                self.assertTrue((root / urlparse(resource).path).is_file(), resource)
+        resources = [a.get('src') or a.get('href') for tag, a in page.elements if tag in ('script','link','img')]
+        for name in ('style.css','game.js','assets/data.js','assets/audio.js','assets/logo.png'):
+            self.assertTrue(any(url and url.startswith(name+'?v=') for url in resources), name)
+        for module in ('sound.mjs','wave.mjs'):
+            self.assertIn("from './"+module+"'", (root/'sound-worklet.mjs').read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

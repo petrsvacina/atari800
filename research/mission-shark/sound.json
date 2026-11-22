@@ -1,0 +1,43 @@
+{
+  "sourceSha256": "7769c9f6c422616a6654fb1403b3d0d14746972e93d66d008a13ddd4ae73bcba",
+  "driver": {
+    "sound": "$7000",
+    "vbi": "$70DE",
+    "mode": "$70DC",
+    "amp": "$A000",
+    "ampVbi": "$A003",
+    "song": "$0A00",
+    "envelopes": "$71D7..$73D6"
+  },
+  "period": {
+    "first": 1281,
+    "repeat": 30721,
+    "period": 29440,
+    "stateSha256": "54fa0de52186bcf30411d740bd89cc493ca8afc1dfa49656d2067d46f982abb0"
+  },
+  "effects": {
+    "scenarios": 68,
+    "vbis": 9309,
+    "pokeyWrites": 70676
+  },
+  "recordedVbis": 30723,
+  "signal": {
+    "duration": 616.1759410430839,
+    "samples": 27173359,
+    "peak": 19562,
+    "rms": 8255.042510583511,
+    "rmsDbfs": -11.974612417807318
+  },
+  "decodedSignal": {
+    "duration": 616.1759410430839,
+    "samples": 27173359,
+    "peak": 22074,
+    "rms": 7850.26694129759,
+    "rmsDbfs": -12.411310203368426
+  },
+  "wavSha256": "a3862661adb25ae6e1ccdfd77797f1d126680bdf6766e3796bdf05004a96b0ac",
+  "mp3Sha256": "de3f98d17c3bd40de52318e0ed6c4b9523dbbf255ef2257692c5e8dec2f14298",
+  "loopStart": 25.691553229388866,
+  "loopEnd": 616.1359927869285,
+  "assetSha256": "0e3455c55136ddae2c4cbf6431dff87a30ffab82d551a747b20784b67c474aec"
+}

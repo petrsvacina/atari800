@@ -1,0 +1,54 @@
+{
+  "source": "Mission Shark (CZ) (Font 1).xex",
+  "sourceSha256": "7769c9f6c422616a6654fb1403b3d0d14746972e93d66d008a13ddd4ae73bcba",
+  "memorySha256": "4f69a35450f8ad7c1541ab273ba0674e21be4962156563cb2e0a656adea8bc49",
+  "titleStateSha256": "65030b93a33617f0c991180f7fa40b96cfce7047f8e2b382d3bc74c07823be93",
+  "paletteSha256": "4faa4d96229a01fdfa4706e98de89dd6d4bd441a10d9e27d216b661a2c5ccca0",
+  "assetSha256": "3af667c30bdcdfdbc94aab9f83bb3efe785b86232e36623fd94d37f943937228",
+  "rooms": 144,
+  "roomShape": [
+    16,
+    8
+  ],
+  "roomRecords": [
+    "$1240",
+    "$3EE1"
+  ],
+  "graphics": {
+    "font": [
+      "$5000",
+      "$57FF"
+    ],
+    "infoFont": [
+      "$4800",
+      "$4FFF"
+    ],
+    "enemyFont": [
+      "$4000",
+      "$47FF"
+    ],
+    "heroGraphics": [
+      "$6000",
+      "$67FF"
+    ]
+  },
+  "raster": {
+    "canvas": [
+      320,
+      240
+    ],
+    "field": [
+      32,
+      24,
+      256,
+      128
+    ],
+    "hudRows": [
+      161,
+      182,
+      202
+    ],
+    "titleFieldTop": 24,
+    "titleTextTop": 166
+  }
+}

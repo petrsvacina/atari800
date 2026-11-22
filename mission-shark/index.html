@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111316">
+  <title>Mission Shark · Atari XL/XE</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/touch-joystick.css">
+</head>
+<body>
+<main>
+  <nav class="masthead"><a class="brand" id="brand" href="index.html"><img src="assets/logo.png" width="152" height="32" alt="Mission Shark"><span>1991 · ZEPPELIN GAMES</span></a><div class="edition"><a id="back" href="../">← VŠECHNY HRY</a><small id="edition-caption">ATARI800 · WEBOVÁ HERNA</small></div></nav>
+  <header><p class="eyebrow" data-t="eyebrow">1991 · AKČNÍ PLOŠINOVKA</p><h1>Mission Shark<span>.</span></h1><p class="intro" data-t="intro">Čtyři nálože. Jedna cesta ven.</p></header>
+  <div class="game-layout">
+    <section class="arcade" aria-label="Mission Shark">
+      <div class="screen-heading"><span id="phase">TAJNÁ PODZEMNÍ ZÁKLADNA</span><span>ATARI XL/XE · HTML5</span></div>
+      <div class="screen">
+        <canvas width="320" height="240" tabindex="0" aria-label="Mission Shark" id="game"></canvas>
+        <div class="overlay" id="pause-overlay" hidden><h2 data-t="paused">PAUZA</h2><p data-t="pause-hint">Mise počká.</p><button class="primary" id="resume" data-t="resume">▶ Pokračovat</button></div>
+      </div>
+      <div class="welcome" id="welcome"><button class="primary" id="start" data-t="start">Začít hru →</button><span id="start-hint" data-t="start-hint">Najdi uran, znič základnu a unikni k vrtulníku.</span></div>
+      <div class="toolbar"><button id="restart" data-t="restart">↺ Znovu · R</button><button id="pause" data-t="pause">Ⅱ Pauza · P</button><button id="sound-mode">♫ Hudba · O</button><button id="mute" data-t="sound-on">♫ Zvuk zapnutý · M</button><button id="fullscreen" data-t="fullscreen">⛶ Celá obrazovka · F</button></div>
+      <div class="touch-controls"></div>
+    </section>
+    <aside class="guide">
+      <div><h2 data-t="mission">MISE V TÝLU NEPŘÍTELE.</h2><p data-t="guide">Najdi čtyři nádoby s uranem a dones je do centra základny. Spínači vypínej bariéry, doplňuj energii a munici. Po umístění všech náloží se vrať k vrtulníku, než vyprší čas.</p></div>
+      <div><h2 data-t="controls">OVLÁDÁNÍ</h2><dl><div><dt>↑ ↓ ← → / WASD</dt><dd data-t="move">Pohyb · skok · žebřík / výtah</dd></div><div><dt>SPACE / SHIFT</dt><dd data-t="fire">Střelba · ↓ + FIRE hod granátem</dd></div><div><dt>ESC</dt><dd data-t="suicide">Ukončit misi</dd></div><div><dt>P · R · M · F</dt><dd data-t="shortcuts">Pauza · znovu · zvuk · fullscreen</dd></div></dl><p class="hint" data-t="gamepad">Funguje i gamepad a dotykový joystick.</p></div>
+      <div><h2 data-t="journey">PROZKOUMEJ ZÁKLADNU</h2><p data-t="checkpoint">Mapa vpravo dole sleduje navštívené místnosti. Tlačítkem O (OPTION) přepneš původní hudbu a zvukové efekty.</p><a class="language" id="language" href="?lang=en" lang="en">English →</a></div>
+    </aside>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <footer><p>Mission Shark © Janusz Pelc · Zeppelin Games · 1991</p><p data-t="footer">Nativní HTML5 verze · Původní mapa, grafika a zvuk.</p></footer>
+</main>
+<script src="assets/data.js"></script><script src="assets/audio.js"></script><script src="../shared/touch-joystick.js"></script><script src="game.js"></script>
+</body>
+</html>

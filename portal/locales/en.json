@@ -133,6 +133,12 @@
       "genre": "Puzzle · action",
       "players": "1 player",
       "controls": "Keyboard · gamepad · touch"
+    },
+    "mission-shark": {
+      "description": "Infiltrate the underground base, find four uranium canisters and take them to its centre. Then get back to the helicopter before time runs out.",
+      "genre": "Action · platformer",
+      "players": "1 player",
+      "controls": "Keyboard · gamepad · touch"
     }
   }
 }
