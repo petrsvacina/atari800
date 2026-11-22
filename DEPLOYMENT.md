@@ -1,6 +1,39 @@
 # Nasazení portálu
 
-## Aktuální veřejné vydání — Robbo
+## Aktuální veřejné vydání — Mission Shark
+
+- Vydání `20261122T133235Z`, zdrojový commit
+  `dc23ba2bc3d30f7651cde7362759a398b94f6b7b` na `origin/main`.
+- Hra: <https://atari800.gmork.cz/hry/mission-shark/>, anglické rozhraní
+  s `?lang=en`. Patnáctá hra českého i anglického katalogu, včetně původního
+  loga, náhledu z nativního rendereru, vyhledávání a střídání úvodní nabídky.
+- Veřejné vydání obsahuje devět runtime souborů hry. Originální XEX,
+  video, offline oracle, fixtures ani záznamy paměti se nepublikují.
+  Původní české herní texty zůstávají stejné i v anglickém webovém rozhraní.
+- Přidáno jedenáct veřejných souborů, změněny pouze oba katalogy.
+  **250 dosavadních souborů je bytově shodných**, včetně všech starších her.
+  Prostředky byly instalovány před herní stránkou a katalogy; publikátor
+  má automatický rollback. Konfigurace serveru a certifikátů se neměnila.
+- Archiv má 45 793 458 B. Ověřená záloha dosavadních 252 souborů:
+  `/root/atari800-backups/20261122T133235Z/site-before.tar.gz`.
+  Hashe archivu a zálohy a úplné inventáře jsou v
+  `research/mission-shark/release-20261122T133235Z.json`.
+- Serverové HTTPS ověřilo 263 souborů, 17 cest, anglickou hru, verzované
+  prostředky, JavaScript MIME pro AudioWorklet a 15 Range požadavků.
+  Nezávislé veřejné HTTPS ověřilo dalších 20 odpovědí a jejich hashe;
+  viz `research/mission-shark/public-https-20261122T133235Z.json`.
+- Prošlo jedenáct kontrol katalogu a celá sada `python3 tools/test_shark.py`.
+  Edge ověřil hledání a otevření z českého katalogu, titulek, spuštění,
+  pohyb, střelbu, přepínání hudby/efektů, pauzu a fullscreen přes F.
+  Anglická hra zobrazila Room 00 a anglickou pauzu. Poslední návrat do
+  anglického katalogu se už nepodařilo potvrdit před znepřístupněním okna;
+  cíl odkazu `/en/` byl viditelný a katalog prošel kontrolou HTTPS.
+  Přesný rozsah je v `browser-live-20261122T133235Z.json` u hry.
+- Úplné souvislé dohrání a úplná věrnost 1:1 nejsou prokázané. Limity
+  CPU/DMA, RANDOM, rasterových kolizí a analogového zvuku zůstávají
+  v herním README a `research/mission-shark/PORTING.md`.
+
+## Předchozí veřejné vydání — Robbo
 
 - Vydání `20261120T232628Z` vychází z commitu
   `7097bbc8023f676c50be2f05ff2281eb954df6c0` na `origin/main`.

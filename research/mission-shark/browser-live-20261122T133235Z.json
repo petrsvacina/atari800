@@ -1,0 +1,23 @@
+{
+  "release": "20261122T133235Z",
+  "browser": "Microsoft Edge",
+  "public": true,
+  "observed": [
+    "Czech catalog shows 15 games",
+    "Search shark yields 1 of 15",
+    "Catalog link opens Mission Shark",
+    "Original title and header wordmark",
+    "Start, player movement and shooting",
+    "Pause",
+    "F enters and exits fullscreen",
+    "O switches music/effects label",
+    "English game interface",
+    "English Room 00 start and PAUSED overlay",
+    "English back link targets /en/"
+  ],
+  "limits": [
+    "Last English catalog return click was not confirmed before the browser window became unavailable.",
+    "Physical phone, Safari and physical gamepad were not tested.",
+    "A browser audio meter and analog output were not measured in this release; PCM and sound-driver checks are recorded separately."
+  ]
+}

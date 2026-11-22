@@ -1,0 +1,167 @@
+{
+  "release": "20261122T133235Z",
+  "httpsVerified": true,
+  "responses": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 25419,
+      "sha256": "f60e7f1bf1276d9573887cf543e7ccb3d5edc037a4de6af1ea3eb4de7794d66e",
+      "mime": "text/html",
+      "seconds": 0.339468
+    },
+    {
+      "route": "/en/",
+      "status": 200,
+      "bytes": 25579,
+      "sha256": "1f9150682c21c38b4b0f3b2debd5d8718582958bc73295c91db98642aecdca37",
+      "mime": "text/html",
+      "seconds": 0.36251
+    },
+    {
+      "route": "/hry/mission-shark/",
+      "status": 200,
+      "bytes": 3666,
+      "sha256": "0f3de038715dffac7cd62bdecf326cf7d842e795d16c205374174b1223fa5448",
+      "mime": "text/html",
+      "seconds": 0.347189
+    },
+    {
+      "route": "/hry/mission-shark/?lang=en",
+      "status": 200,
+      "bytes": 3666,
+      "sha256": "0f3de038715dffac7cd62bdecf326cf7d842e795d16c205374174b1223fa5448",
+      "mime": "text/html",
+      "seconds": 0.686128
+    },
+    {
+      "route": "/hry/mission-shark/assets/audio.js",
+      "status": 200,
+      "bytes": 6574944,
+      "sha256": "0e3455c55136ddae2c4cbf6431dff87a30ffab82d551a747b20784b67c474aec",
+      "mime": "text/javascript",
+      "seconds": 1.069818
+    },
+    {
+      "route": "/hry/mission-shark/assets/data.js",
+      "status": 200,
+      "bytes": 52567,
+      "sha256": "3af667c30bdcdfdbc94aab9f83bb3efe785b86232e36623fd94d37f943937228",
+      "mime": "text/javascript",
+      "seconds": 0.356417
+    },
+    {
+      "route": "/hry/mission-shark/assets/logo.png",
+      "status": 200,
+      "bytes": 466,
+      "sha256": "0aaeb22a0bc1311406edc73061df775915e7f179de15c7c35e64f2a69c400d2b",
+      "mime": "image/png",
+      "seconds": 0.29323
+    },
+    {
+      "route": "/hry/mission-shark/game.js",
+      "status": 200,
+      "bytes": 173257,
+      "sha256": "96007cdf2c37bb10dbce555dee34bf6cde92b3dce945614e31d55c5f477cfa26",
+      "mime": "text/javascript",
+      "seconds": 0.482633
+    },
+    {
+      "route": "/hry/mission-shark/index.html",
+      "status": 200,
+      "bytes": 3666,
+      "sha256": "0f3de038715dffac7cd62bdecf326cf7d842e795d16c205374174b1223fa5448",
+      "mime": "text/html",
+      "seconds": 0.406816
+    },
+    {
+      "route": "/hry/mission-shark/sound-worklet.mjs",
+      "status": 200,
+      "bytes": 1244,
+      "sha256": "1123a516508f42927c998b92d75392d6e4dd3a88d5fb6b4ab1476f5adef3f564",
+      "mime": "text/javascript",
+      "seconds": 0.57081
+    },
+    {
+      "route": "/hry/mission-shark/sound.mjs",
+      "status": 200,
+      "bytes": 3594,
+      "sha256": "b698299db5a615662726a97801e9f494d22ab1f9ab60a8ce230775a919f25b60",
+      "mime": "text/javascript",
+      "seconds": 0.67137
+    },
+    {
+      "route": "/hry/mission-shark/style.css",
+      "status": 200,
+      "bytes": 5869,
+      "sha256": "6f141eea1e36ccbd26f7d70052c52e0a51f0894a80f73dc70c4e091d2dd8dbf3",
+      "mime": "text/css",
+      "seconds": 0.681933
+    },
+    {
+      "route": "/hry/mission-shark/wave.mjs",
+      "status": 200,
+      "bytes": 3539,
+      "sha256": "7d6482fab559990ed86e60887e1eeeee05edf67098182ca12d518e9eee138934",
+      "mime": "text/javascript",
+      "seconds": 0.677101
+    },
+    {
+      "route": "/assets/mission-shark.png",
+      "status": 200,
+      "bytes": 3195,
+      "sha256": "f70092c76b65128a0d5ceaccd79e0be845f7a8ec1cf839fdfabfe341f92357d3",
+      "mime": "image/png",
+      "seconds": 0.689407
+    },
+    {
+      "route": "/assets/mission-shark-logo.png",
+      "status": 200,
+      "bytes": 466,
+      "sha256": "0aaeb22a0bc1311406edc73061df775915e7f179de15c7c35e64f2a69c400d2b",
+      "mime": "image/png",
+      "seconds": 0.675592
+    },
+    {
+      "route": "/hry/mission-shark/style.css?v=6f141eea1e36",
+      "status": 200,
+      "bytes": 5869,
+      "sha256": "6f141eea1e36ccbd26f7d70052c52e0a51f0894a80f73dc70c4e091d2dd8dbf3",
+      "mime": "text/css",
+      "seconds": 0.697961
+    },
+    {
+      "route": "/hry/mission-shark/assets/logo.png?v=0aaeb22a0bc1",
+      "status": 200,
+      "bytes": 466,
+      "sha256": "0aaeb22a0bc1311406edc73061df775915e7f179de15c7c35e64f2a69c400d2b",
+      "mime": "image/png",
+      "seconds": 0.689131
+    },
+    {
+      "route": "/hry/mission-shark/assets/data.js?v=3af667c30bdc",
+      "status": 200,
+      "bytes": 52567,
+      "sha256": "3af667c30bdcdfdbc94aab9f83bb3efe785b86232e36623fd94d37f943937228",
+      "mime": "text/javascript",
+      "seconds": 1.030336
+    },
+    {
+      "route": "/hry/mission-shark/assets/audio.js?v=0e3455c55136",
+      "status": 200,
+      "bytes": 6574944,
+      "sha256": "0e3455c55136ddae2c4cbf6431dff87a30ffab82d551a747b20784b67c474aec",
+      "mime": "text/javascript",
+      "seconds": 2.676967
+    },
+    {
+      "route": "/hry/mission-shark/game.js?v=96007cdf2c37",
+      "status": 200,
+      "bytes": 173257,
+      "sha256": "96007cdf2c37bb10dbce555dee34bf6cde92b3dce945614e31d55c5f477cfa26",
+      "mime": "text/javascript",
+      "seconds": 0.384365
+    }
+  ],
+  "count": 20
+}
