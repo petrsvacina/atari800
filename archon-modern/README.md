@@ -30,6 +30,10 @@ AI v lehčích volbách vidí historickou polohu, nabití a stav soupeřovy zbra
 
 ## Ovládání
 
+Přesun figury na desce se krátce animuje: pozemní figury projdou skutečnou legální cestu po sousedních polích, létající přeletí přímo a mágové či teleportace zmizí a objeví se v cíli. Nativní tah a případný přechod do arény se provedou až po dokončení animace; během ní stojí herní aktualizace a nelze ukládat další příkazy do fronty. Pauza zastaví i chůzi. Systémové `prefers-reduced-motion` přesun přeskočí. Tato prezentace je v `board-motion.mjs`; původní pravidla a runtime se nemění.
+
+Aréna vykresluje původní aktivní pole `320 × 192` (nativní y = 32…223) přes celou dostupnou plochu, s živými svislými ukazateli energie v levém a pravém původním rámu. Horní vodorovné životy a rezervované okraje obrazovky byly odstraněny. Canvas sleduje skutečný poměr stran okna; mění se pouze projekce, nikoli souřadnice nebo kolize bojovníků. Návrat k desce obnoví čtvercové zobrazení.
+
 - Deska: klikni na vlastní figuru a cílové pole; alternativně šipky a mezerník nebo Enter.
 - Aréna: šipky + mezerník. Pro útok drž zároveň směr. Samotné FIRE spouští plošné útoky Fénixe a Bánší.
 - Druhý hráč v aréně: WASD + Q. V sólové hře za Stín ovládají šipky a mezerník Stín.
@@ -49,6 +53,7 @@ deno run --allow-read tools/test-archon-modern-host.mjs
 deno run --allow-read tools/test-archon-modern-comfort.mjs
 deno run --allow-read tools/test-archon-modern-fullscreen.mjs
 deno run --allow-read tools/test-archon-modern-music.mjs
+deno run --allow-read tools/test-archon-modern-presentation.mjs
 ```
 
 Build kopíruje pouze nezměněné nativní soubory do nové edice, ověřuje grafické assety a vytváří `assets/art.js` a `game.js`. Zdroj rozhraní je v `app.mjs`, renderer v `renderer.mjs`, moderní pravidla v `comfort.mjs` a řízení zvětšení arény v `fullscreen.mjs`; sestavený skript umožňuje i spuštění ze souboru bez lokálního serveru. Verze obrázků v URL je odvozena z jejich obsahu.
@@ -56,6 +61,8 @@ Build kopíruje pouze nezměněné nativní soubory do nové edice, ověřuje gr
 Test jádra opět spouští původní fixture sady proti kopii runtime: 27 herních kontrol, 10 zvukových kontrol, 114 původních arénových záznamů / 953 360 porovnání, 768 AI rozhodnutí, 44 tahů, 2 592 kouzelných cílů, 167 AI dispatchů a 12 rasterových jader / 161 896 stavových porovnání. Samostatně se ověřují souřadnice všech 81 polí v pěti velikostech. Host test spouští skutečný sestavený frontend s reálným jádrem v obou jazycích a ověřuje legální napadení, ovládání, události zvuku, pauzu, vyčištění držených kláves, kouzla a sólo za Stín.
 
 Nové testy ověřují prediktivní kolize, klouzání, celočíselné souřadnice, zhmotnění překážky při aktualizaci 256, zpomalování, shodu zaoblené překážky s kontaktem střel, všechna tři zpoždění AI, pauzy pro 20 typů, vlastnictví fullscreenu, ruční zrušení, odmítnuté nativní API a pozdě dokončený přechod.
+
+Test prezentace kontroluje 326 skutečných legálních tras z původního rozestavení, zatáčky a blokující figury, jediný odložený zápis tahu, příchod před arénou, let, teleportaci, omezené animace a zrušení při nové hře. Integrační host v obou jazycích navíc kontroluje pauzu uprostřed chůze, blokování vstupů, změnu poměru stran bez pohybu bojovníků a návrat na čtvercovou desku.
 
 ## Přiznané limity prototypu
 

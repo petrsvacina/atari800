@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run as root on mail.gmork.cz: prepare/finalize an isolated first Archon release.
+"""Run as root on mail.gmork.cz: prepare/finalize or update an isolated Archon release.
 
 The manifest and archive must sit beside this script. Certbot issuance is a
 separate explicit step after prepare; existing sites and certificates stay intact.
@@ -161,6 +161,59 @@ def prepare(folder):
     atomic(backup / 'state.json', json.dumps(state, indent=2) + '\n', 0o600)
     print(json.dumps(state, indent=2))
 
+def update(folder):
+    manifest, archive = validate_bundle(folder)
+    current = BASE / 'current'
+    assert current.is_symlink()
+    previous = current.resolve()
+    assert previous.parent == BASE / 'releases' and previous.is_dir()
+    assert not (BASE / 'releases' / manifest['release']).exists()
+    run('apache2ctl', 'configtest')
+    before = {p.relative_to(previous).as_posix(): sha(p.read_bytes())
+              for p in sorted(previous.rglob('*')) if p.is_file()}
+    backup = Path('/root/archon-backups') / manifest['release']
+    backup.mkdir(mode=0o700, exist_ok=False)
+    snapshot = backup / 'site-before.tar.gz'
+    with tarfile.open(snapshot, 'w:gz') as tar:
+        for name in before:
+            tar.add(previous / name, arcname=name, recursive=False)
+    snapshot.chmod(0o600)
+    with tarfile.open(snapshot) as tar:
+        assert {m.name: sha(tar.extractfile(m).read()) for m in tar.getmembers()} == before
+    atomic(backup / 'archon-vhost.conf', CONF.read_bytes(), 0o600)
+    state = {'release': manifest['release'], 'commit': manifest['commit'],
+             'previousRelease': previous.name, 'previousTarget': os.readlink(current),
+             'backup': str(backup), 'backupSha256': sha(snapshot.read_bytes()),
+             'backupVerified': True, 'arcadeBefore': existing_files(),
+             'vhostSha256': sha(CONF.read_bytes()), 'beforeFiles': before}
+    atomic(backup / 'state.json', json.dumps(state, indent=2) + '\n', 0o600)
+    release = BASE / 'releases' / manifest['release']
+    release.mkdir(mode=0o755)
+    with tarfile.open(archive) as tar:
+        for member in tar.getmembers():
+            target = release / member.name
+            target.parent.mkdir(parents=True, mode=0o755, exist_ok=True)
+            target.write_bytes(tar.extractfile(member).read())
+            target.chmod(0o644)
+    assert {p.relative_to(release).as_posix(): sha(p.read_bytes()) for p in release.rglob('*') if p.is_file()} == manifest['files']
+    temporary = BASE / ('current.' + manifest['release'] + '.new')
+    assert not temporary.exists() and not temporary.is_symlink()
+    temporary.symlink_to(Path('releases') / manifest['release'])
+    os.replace(temporary, current)
+    try:
+        assert existing_files() == state['arcadeBefore']
+        assert sha(CONF.read_bytes()) == state['vhostSha256']
+        assert {p.relative_to(current).as_posix(): sha(p.read_bytes()) for p in current.rglob('*') if p.is_file()} == manifest['files']
+        assert json.loads((current / 'version.json').read_text())['commit'] == manifest['commit']
+    except Exception:
+        temporary.symlink_to(state['previousTarget'])
+        os.replace(temporary, current)
+        raise
+    state.update(phase='content-updated', arcadeAfter=existing_files(),
+                 apache=run('systemctl', 'is-active', 'apache2'))
+    atomic(backup / 'state.json', json.dumps(state, indent=2) + '\n', 0o600)
+    print(json.dumps({k: v for k, v in state.items() if k != 'beforeFiles'}, indent=2))
+
 def finalize(folder):
     manifest, _ = validate_bundle(folder)
     backup = Path('/root/archon-backups') / manifest['release']
@@ -193,7 +246,7 @@ def finalize(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=['prepare', 'finalize'])
+    parser.add_argument('phase', choices=['prepare', 'finalize', 'update'])
     args = parser.parse_args()
     assert os.geteuid() == 0
     globals()[args.phase](Path(__file__).resolve().parent)

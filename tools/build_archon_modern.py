@@ -32,7 +32,7 @@ def main():
         if args.check:assert art.read_text()==script,'Rebuild art.js'
         else:art.write_text(script)
         modules=[]
-        for name in ['coordinates.mjs','comfort.mjs','fullscreen.mjs','reference.mjs','music.mjs','renderer.mjs','app.mjs']:
+        for name in ['coordinates.mjs','comfort.mjs','board-motion.mjs','arena-layout.mjs','fullscreen.mjs','reference.mjs','music.mjs','renderer.mjs','app.mjs']:
             source=(DEST/name).read_text()
             source=re.sub(r'^import .*?;\n','',source,flags=re.M)
             source=re.sub(r'^export (?=(?:const|function|async function|class)\b)','',source,flags=re.M)
