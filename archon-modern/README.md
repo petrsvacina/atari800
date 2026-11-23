@@ -36,6 +36,8 @@ Aréna vykresluje původní aktivní pole `320 × 192` (nativní y = 32…223) p
 
 Při výběru vlastního mága ve fullscreenu se stejný panel sedmi kouzel přesune přímo do levého okraje vedle desky. Obsahuje původní tlačítka, stav použitých/nedostupných kouzel, pokyn pro aktuální cíl i výběr padlé figury pro oživení. Při opuštění fullscreenu se vrací do běžného pravého panelu bez přerušení rozehraného kouzla. Na široké obrazovce využívá prázdný okraj bez změny velikosti desky; při nedostatku místa vyhradí levý sloupec. V aréně, při pauze nebo během přesunu se skryje. Stejné chování platí pro obě strany a oba jazyky; pravidla kouzel se nemění.
 
+Na pravé straně fullscreen desky je živý cyklus světla, počty armád a karta s jediným portrétem aktuálně vybrané figury (případně figury pod kurzorem), jejími životy, útokem, pohybem a bonusem pole. Světlá a temná karta se přepínají automaticky; bez figury zůstává cyklus a přehled armád. Jde o stejné DOM prvky jako v běžném rozložení, takže nejsou dvě kopie stavu. Po opuštění fullscreenu se vracejí na původní místa a karta znovu ukazuje oba portréty. Na úzkém portrétním náhledu se pravý přehled přesune do spodního prostoru vyhrazeného mimo herní pole; levá kouzla i deska zůstávají dostupné. Informace se během arény skryjí.
+
 - Deska: klikni na vlastní figuru a cílové pole; alternativně šipky a mezerník nebo Enter.
 - Aréna: šipky + mezerník. Pro útok drž zároveň směr. Samotné FIRE spouští plošné útoky Fénixe a Bánší.
 - Druhý hráč v aréně: WASD + Q. V sólové hře za Stín ovládají šipky a mezerník Stín.

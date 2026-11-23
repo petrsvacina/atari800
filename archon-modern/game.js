@@ -197,6 +197,18 @@ function spellPanelLayout(rect){
  const panelWidth=Math.floor(floating?Math.min(280,gutter-24):Math.min(248,Math.max(144,width*.26),Math.max(80,width*.45-24)));
  return{width:panelWidth,paddingLeft:floating?0:panelWidth+24,floating};
 }
+function boardPanelLayout(rect,{left=false,right=false}={}){
+ const width=Math.max(1,Number(rect.width)||1),height=Math.max(1,Number(rect.height)||1),gutter=(width-Math.min(width,height))/2;
+ const bottom=right&&width<760&&gutter<192;
+ const infoHeight=bottom?Math.min(220,Math.max(120,Math.round(height*.34))):0,paddingBottom=bottom?infoHeight+24:0;
+ const rail=spellPanelLayout({width,height:Math.max(1,height-paddingBottom)});
+ return{leftWidth:left?rail.width:0,rightWidth:right?(bottom?Math.max(1,width-24):rail.width):0,
+  paddingLeft:left?rail.paddingLeft:0,paddingRight:right&&!bottom?rail.paddingLeft:0,
+  paddingBottom,infoHeight,bottom};
+}
+function showFullscreenInfo(game,{fullscreen=false,paused=false}={}){
+ return!!game&&fullscreen&&!paused&&game.phase==='board';
+}
 function showFullscreenSpells(game,{fullscreen=false,paused=false,moving=false}={}){
  if(!game||!fullscreen||paused||moving||game.phase!=='board'||game.aiTurn)return false;
  const mage=game.selectedUnit;
@@ -522,6 +534,8 @@ const storage={get(k,fallback){try{return localStorage.getItem('archon-modern-'+
 for(const id of ['mode','first-side','difficulty']){const value=storage.get(id,$(id).value);if([...$(id).options].some(o=>o.value===value))$(id).value=value;$(id).addEventListener('change',()=>{storage.set(id,$(id).value);stamp='';updateUI();});}
 const canvas=$('game'),panel=document.querySelector('.game-panel'),keys=new Set(),preview=new E.Game({mode:'two'});
 const magicPanel=$('magic-panel'),magicHome=$('sidebar'),magicDock=$('fullscreen-spells');let spellsDocked=false;
+const infoDock=$('fullscreen-info'),cyclePanel=$('cycle-panel'),unitPanel=$('unit-panel'),factionsPanel=$('factions-panel');let infoDocked=false;
+infoDock.setAttribute('aria-label',english?'Light cycle and selected piece':'Cyklus světla a vybraná figura');
 let game=null,renderer=null,boardMotion=null,boardRelease=false,paused=false,muted=storage.get('muted','false')==='true',last=0,accumulator=0,boardRepeat=0,boardFire=false,padPause=false,padFire=false,stamp='';
 const storedMusicVolume=Number(storage.get('music-volume','35'));let musicStamp='';
 const music=new TitleMusic({file:'runtime/'+ARCHON_AUDIO.title,volume:Number.isFinite(storedMusicVolume)?storedMusicVolume/100:.35,onChange:musicUI});
@@ -606,18 +620,29 @@ for(let i=5;i>=0;i--){const chip=document.createElement('i');chip.style.backgrou
 function overlay(kicker,title,copy,button){set('overlay-kicker',kicker);set('overlay-title',title);set('overlay-copy',copy);set('start',button);}
 function syncSpellPanel(){
  const show=showFullscreenSpells(game,{fullscreen:fullView.active,paused,moving:boardMotion?.busy});
- if(show!==spellsDocked){(show?magicDock:magicHome).appendChild(magicPanel);spellsDocked=show;magicDock.hidden=!show;if(!show)$('screen').style.paddingLeft='';}
+ if(show!==spellsDocked){(show?magicDock:magicHome).appendChild(magicPanel);spellsDocked=show;magicDock.hidden=!show;}
 }
-function layoutSpellPanel(){
- if(!spellsDocked)return;const layout=spellPanelLayout($('screen').getBoundingClientRect()),padding=layout.paddingLeft+'px',width=layout.width+'px';
- if($('screen').style.paddingLeft!==padding)$('screen').style.paddingLeft=padding;
- if(magicDock.style.width!==width)magicDock.style.width=width;
+function syncInfoPanel(){
+ const show=showFullscreenInfo(game,{fullscreen:fullView.active,paused});
+ if(show!==infoDocked){
+  if(show)infoDock.append(cyclePanel,factionsPanel,unitPanel);
+  else{$('bottom-row').insertBefore(cyclePanel,$('playing-tips'));magicHome.insertBefore(unitPanel,magicPanel);magicHome.insertBefore(factionsPanel,unitPanel);}
+  infoDocked=show;infoDock.hidden=!show;
+ }
+ if(!show&&!spellsDocked)for(const property of ['paddingLeft','paddingRight','paddingBottom'])$('screen').style[property]='';
+}
+function layoutFullscreenPanels(){
+ if(!spellsDocked&&!infoDocked)return;
+ const layout=boardPanelLayout($('screen').getBoundingClientRect(),{left:spellsDocked,right:infoDocked});
+ for(const property of ['paddingLeft','paddingRight','paddingBottom']){const value=layout[property]+'px';if($('screen').style[property]!==value)$('screen').style[property]=value;}
+ if(spellsDocked){magicDock.style.width=layout.leftWidth+'px';magicDock.style.bottom=(layout.paddingBottom+12)+'px';}
+ if(infoDocked){infoDock.style.width=layout.rightWidth+'px';infoDock.style.height=layout.bottom?layout.infoHeight+'px':'';infoDock.classList.toggle('is-bottom',layout.bottom);infoDock.classList.toggle('is-slim',!layout.bottom&&layout.rightWidth<240);}
 }
 function updateUI(){
  const g=game||preview,battle=!!game?.arena&&game.phase.startsWith('arena');
- fullView.syncCombat(battle);music.sync({arena:battle,muted});syncSpellPanel();
+ fullView.syncCombat(battle);music.sync({arena:battle,muted});syncSpellPanel();syncInfoPanel();
  const selected=battle?g.arena.fighters[g.turn==='light'?0:1]:g.selectedUnit||g.at(g.cursor.x,g.cursor.y);
- const key=[!!game,paused,spellsDocked,fullView.active,boardMotion?.busy,g.phase,g.turnNumber,g.turn,g.luminosity,g.cycleIndex,g.cursor.x,g.cursor.y,g.selected,g.message,g.spell?.key,g.spell?.stage,g.spell?.first,g.arena?.fighters.map(f=>f.hp).join(','),g.liveUnits.map(u=>u.id+':'+u.health+':'+u.imprisoned).join(',')].join('|');
+ const key=[!!game,paused,spellsDocked,infoDocked,fullView.active,boardMotion?.busy,g.phase,g.turnNumber,g.turn,g.luminosity,g.cycleIndex,g.cursor.x,g.cursor.y,g.selected,g.message,g.spell?.key,g.spell?.stage,g.spell?.first,g.arena?.fighters.map(f=>f.hp).join(','),g.liveUnits.map(u=>u.id+':'+u.health+':'+u.imprisoned).join(',')].join('|');
  if(key===stamp)return;stamp=key;
  $('setup').hidden=!!game&&g.phase!=='over';
  const controlsLocked=!!game&&g.phase!=='over';$('mode').disabled=controlsLocked;$('first-side').disabled=controlsLocked;$('difficulty').disabled=controlsLocked||$('mode').value==='two';$('pause').disabled=!game||g.phase==='over';set('pause',paused?tr('resume')+' · P':tr('pause'));
@@ -631,6 +656,8 @@ function updateUI(){
  canvas.setAttribute('aria-label',english?(battle?'Archon battle arena':'Archon game board'):(battle?'Soubojová aréna Archonu':'Herní deska Archonu'));$('arena-legend').hidden=!battle;
  for(const side of E.SIDES){set(side+'-count',String(g.liveUnits.filter(u=>u.side===side).length));set(side+'-points',g.powerControl[side]+' / 5');}
  const pair=battle?g.arena.fighters.map(f=>({type:f.type,unitType:f.unitType,side:f.side})):['light','dark'].map(side=>selected?.side===side?selected:g.liveUnits.find(u=>u.side===side&&u.type===(side==='light'?7:15))||g.liveUnits.find(u=>u.side===side));
+ unitPanel.hidden=infoDocked&&!selected;unitPanel.dataset.side=selected?.side||'';
+ for(const side of E.SIDES)$('portrait-'+side+'-wrap').hidden=infoDocked&&selected?.side!==side;
  if(renderer)for(const unit of pair){if(!unit)continue;renderer.portrait($('portrait-'+unit.side),unit.type);set('portrait-'+unit.side+'-name',I.t(E.NAMES[unit.unitType??unit.type]));}
  if(selected){
   const spec=battle?g.rules.units[selected.type]:g.spec(selected);set('unit-side',I.t(E.sideName(selected.side)).toUpperCase()+(selected.imprisoned?(english?' · IMPRISONED':' · UVĚZNĚNO'):''));
@@ -647,7 +674,7 @@ function updateUI(){
 function draw(now){
  if(!renderer)return;const g=game||preview,battle=!!game?.arena&&game.phase.startsWith('arena');
  if(battle){const size=arenaCanvasSize($('screen').getBoundingClientRect(),globalThis.devicePixelRatio);if(canvas.width!==size.width||canvas.height!==size.height){canvas.width=size.width;canvas.height=size.height;}renderer.arena(canvas,g,{now});}
- else{layoutSpellPanel();renderer.board(canvas,g,{now,interactive:!!game&&!paused&&!boardMotion?.busy,motion:boardMotion?.visual});}
+ else{layoutFullscreenPanels();renderer.board(canvas,g,{now,interactive:!!game&&!paused&&!boardMotion?.busy,motion:boardMotion?.visual});}
 }
 function frame(now){
  const delta=Math.min(100,Math.max(0,now-last||0));last=now;const current=input();boardInput(current.primary,delta);

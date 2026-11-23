@@ -59,3 +59,41 @@
 .fullscreen-spells .spell-list button>span{flex-shrink:0}
 .fullscreen-spells .magic-note{font-size:14px;line-height:1.55;padding:0 14px 16px}
 .fullscreen-spells #revive-options{grid-template-columns:1fr}
+
+/* Fullscreen strategy overview: a live cycle and a single selected portrait. */
+.fullscreen-info{position:absolute;right:12px;top:12px;bottom:12px;z-index:2;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.fullscreen-info>.panel{flex:none}
+.fullscreen-info .cycle-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:14px}
+.fullscreen-info .cycle-panel>span:first-child,.fullscreen-info .cycle-panel>small{grid-column:1/-1;text-align:center}
+.fullscreen-info .cycle-panel>span:first-child{font-size:14px}
+.fullscreen-info .cycle-icon{font-size:24px}
+.fullscreen-info .cycle-track{min-width:0;gap:3px;justify-content:space-between}
+.fullscreen-info .cycle-track>i{flex:1;width:auto;min-width:8px;height:14px}
+.fullscreen-info .factions{padding:12px 10px;gap:6px}
+.fullscreen-info .faction{gap:5px}.fullscreen-info .faction-mark{font-size:28px}
+.fullscreen-info .faction h2{font-size:14px}.fullscreen-info .faction strong{font-size:22px;margin-right:5px}
+.fullscreen-info .faction small{font-size:11px;white-space:nowrap}.fullscreen-info .versus{font-size:24px}
+.fullscreen-info .unit-pair{grid-template-columns:1fr;flex:none;padding:8px}
+.fullscreen-info .portrait-wrap{width:min(100%,200px);justify-self:center}
+.fullscreen-info .portrait-wrap>span{font-size:16px;padding:7px 4px}
+.fullscreen-info .unit-details{padding:10px 14px 12px}
+.fullscreen-info .unit-details .eyebrow{display:block;font-size:12px;margin:0 0 5px}
+.fullscreen-info .unit-details h2{display:block;font-size:22px;margin:0 0 10px}
+.fullscreen-info .stats{grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:6px}.fullscreen-info .stats span{font-size:12px}.fullscreen-info .stats b{font-size:19px;white-space:nowrap}
+.fullscreen-info.is-slim .faction-mark{display:none}.fullscreen-info.is-slim .faction strong{font-size:20px}
+.fullscreen-info.is-slim .stats b{font-size:16px}
+.fullscreen-info.is-slim .unit-details h2{font-size:20px}
+.fullscreen-info .terrain-note{font-size:14px;line-height:1.6;margin-top:12px;padding-top:12px}
+.fullscreen-info .unit-panel[data-side=dark] .unit-details .eyebrow{color:var(--dark)}
+.fullscreen-info.is-bottom{left:12px;top:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:8px;align-items:start}
+.fullscreen-info.is-bottom .cycle-panel{grid-column:1;grid-row:1;padding:10px;gap:8px}
+.fullscreen-info.is-bottom .cycle-panel .cycle-icon{display:none}
+.fullscreen-info.is-bottom .cycle-track{grid-column:1/-1}.fullscreen-info.is-bottom .cycle-track>i{height:10px}
+.fullscreen-info.is-bottom .factions{grid-column:1;grid-row:2;padding:10px 6px}
+.fullscreen-info.is-bottom .faction-mark{display:none}.fullscreen-info.is-bottom .faction strong{font-size:18px}
+.fullscreen-info.is-bottom .unit-panel{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start}
+.fullscreen-info.is-bottom .unit-pair{padding:5px}.fullscreen-info.is-bottom .portrait-wrap>span{display:none}
+.fullscreen-info.is-bottom .unit-details{padding:8px 8px 8px 0}.fullscreen-info.is-bottom .unit-details h2{font-size:17px;margin-bottom:8px}
+.fullscreen-info.is-bottom .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.fullscreen-info.is-bottom .stats b{font-size:17px}
+.fullscreen-info.is-bottom .stats>div:first-child{grid-column:1/-1}
+.fullscreen-info.is-bottom .terrain-note{font-size:12px;line-height:1.5;margin-top:8px;padding-top:8px}
