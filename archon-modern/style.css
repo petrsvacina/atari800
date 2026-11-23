@@ -47,3 +47,15 @@
 
 /* Combat uses the available viewport; the board retains its square projection. */
 .screen.battle-mode>canvas{object-fit:fill}
+
+/* The same spell controls move inside the fullscreen root for a selected mage. */
+.fullscreen-spells{position:absolute;left:12px;top:12px;bottom:12px;z-index:2;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;text-align:left;background:#15111dec;border:1px solid #786247;box-shadow:0 6px 24px #0005;padding:14px 0 0}
+.fullscreen-spells>.eyebrow{padding:0 14px;font-size:15px;margin:0 0 10px}
+.fullscreen-spell-message{font-size:14px;line-height:1.55;margin:0;padding:0 14px 14px;color:#d9c9e4}
+.fullscreen-spells>.magic-panel{border:0;box-shadow:none;background:transparent}
+.fullscreen-spells .section-heading{display:none}
+.fullscreen-spells .spell-list{grid-template-columns:1fr;gap:8px;padding:0 10px 14px}
+.fullscreen-spells .spell-list button{font-size:15px;line-height:1.4;padding:10px;min-height:42px}
+.fullscreen-spells .spell-list button>span{flex-shrink:0}
+.fullscreen-spells .magic-note{font-size:14px;line-height:1.55;padding:0 14px 16px}
+.fullscreen-spells #revive-options{grid-template-columns:1fr}

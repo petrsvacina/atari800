@@ -5,13 +5,13 @@
   <meta name="theme-color" content="#111018"><meta name="description" content="Archon v novém pixelartovém kabátě. Původní strategie, kouzla a souboje Světla a Stínu.">
   <title>ARCHON — Světlo a Stín</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261123-motion1"><link rel="stylesheet" href="../shared/touch-joystick.css">
+  <link rel="stylesheet" href="style.css?v=20261123-spells1"><link rel="stylesheet" href="../shared/touch-joystick.css">
   <script defer src="runtime/i18n.js"></script><script defer src="runtime/assets/rules.js"></script>
   <script defer src="runtime/assets/sprites.js"></script><script defer src="runtime/assets/mechanics.js"></script>
   <script defer src="runtime/assets/audio.js"></script><script defer src="runtime/arena.js"></script>
   <script defer src="runtime/board-ai.js"></script><script defer src="runtime/engine.js"></script><script defer src="runtime/audio.js"></script>
   <script defer src="assets/art.js"></script><script defer src="../shared/touch-joystick.js"></script>
-  <script defer src="game.js?v=20261123-motion1"></script>
+  <script defer src="game.js?v=20261123-spells1"></script>
 </head>
 <body>
 <div class="world-shade"></div>
@@ -23,6 +23,7 @@
         <div class="game-heading"><span id="phase-label">SVĚTLO A STÍN</span><span id="turn-label">STRATEGIE A SOUBOJ</span></div>
         <div class="screen" id="screen">
           <canvas id="game" width="1152" height="1152" tabindex="0" aria-label="Herní deska Archonu"></canvas>
+          <aside id="fullscreen-spells" class="fullscreen-spells" aria-labelledby="fullscreen-spell-heading" hidden><h2 id="fullscreen-spell-heading" class="eyebrow" data-t="spells">SEDM KOUZEL</h2><p id="fullscreen-spell-message" class="fullscreen-spell-message" role="status"></p></aside>
           <div class="overlay" id="overlay"><div class="overlay-inner"><p class="eyebrow" id="overlay-kicker">ARCHON</p><h1 id="overlay-title">Světlo proti Stínu.</h1><p id="overlay-copy">Strategie na desce. Reflexy v aréně.</p><div id="setup" class="setup"><label for="mode" data-t="mode">Režim</label><select id="mode"><option value="light">Světlo proti počítači</option><option value="dark">Stín proti počítači</option><option value="two">Dva hráči</option></select><label for="first-side" data-t="first">Začíná</label><select id="first-side"><option value="light">Světlo</option><option value="dark">Stín</option></select><label for="difficulty" data-t="difficulty">Obtížnost</label><select id="difficulty"><option value="easy">Pohodová</option><option value="normal">Vyvážená</option><option value="original">Původní AI</option></select></div><button class="primary" id="start" disabled>Načítám grafiku…</button><p class="load-status" id="load-status" role="status"></p></div></div>
         </div>
         <div id="arena-legend" class="arena-legend" hidden><span><i class="solid"></i><b data-t="solid">Pevná</b></span><span><i class="slow"></i><b data-t="slow">Zpomaluje</b></span><span><i class="ghost"></i><b data-t="ghost">Průchozí</b></span></div>
@@ -30,10 +31,10 @@
         <p class="message" id="message" role="status">Vyber stranu a vstup do hry.</p>
         <div class="toolbar"><button id="cancel" data-t="cancel" disabled>Zrušit výběr · Esc</button><div class="tools"><button id="pause" data-t="pause" disabled>Pauza · P</button><button id="mute" aria-pressed="false" data-t="sound">Zvuk · M</button><button id="music-toggle" aria-pressed="false" data-t="musicShort">Hudba</button><button id="menu" data-t="menu">Nová hra · R</button><button id="fullscreen" data-t="fullscreen">Celá obrazovka · F</button></div></div>
       </section>
-      <aside class="sidebar">
+      <aside class="sidebar" id="sidebar">
         <section class="factions panel"><div class="faction light"><span class="faction-mark">☼</span><div><h2 data-t="light">SVĚTLO</h2><strong id="light-count">18</strong><small id="light-points">0 / 5</small></div></div><span class="versus">/</span><div class="faction dark"><div><h2 data-t="dark">STÍN</h2><strong id="dark-count">18</strong><small id="dark-points">0 / 5</small></div><span class="faction-mark">☽</span></div></section>
         <section class="unit-panel panel"><div class="unit-pair"><div class="portrait-wrap light"><canvas id="portrait-light" width="256" height="256" aria-label="Světlá figura"></canvas><span id="portrait-light-name">RYTÍŘ</span></div><div class="portrait-wrap dark"><canvas id="portrait-dark" width="256" height="256" aria-label="Temná figura"></canvas><span id="portrait-dark-name">GOBLIN</span></div></div><div class="unit-details"><p id="unit-side" class="eyebrow">VYBRANÁ FIGURA</p><h2 id="unit-name">Rytíř</h2><div class="stats"><div><span data-t="health">ŽIVOTY</span><b id="unit-health">—</b></div><div><span data-t="attack">ÚTOK</span><b id="unit-damage">—</b></div><div><span data-t="move">POHYB</span><b id="unit-move">—</b></div></div><p id="terrain-note" class="terrain-note"></p></div></section>
-        <section class="magic-panel panel"><div class="section-heading"><h2 data-t="spells">SEDM KOUZEL</h2><span class="small-sigil">✦</span></div><div id="spell-list" class="spell-list"></div><div id="revive-list" hidden><h3 data-t="revive">Koho chceš oživit?</h3><div id="revive-options"></div></div><p class="magic-note" data-t="spellHint">Každé kouzlo jednou za hru. Magické body chrání před kouzly.</p></section>
+        <section class="magic-panel panel" id="magic-panel"><div class="section-heading"><h2 data-t="spells">SEDM KOUZEL</h2><span class="small-sigil">✦</span></div><div id="spell-list" class="spell-list"></div><div id="revive-list" hidden><h3 data-t="revive">Koho chceš oživit?</h3><div id="revive-options"></div></div><p class="magic-note" data-t="spellHint">Každé kouzlo jednou za hru. Magické body chrání před kouzly.</p></section>
       </aside>
     </div>
     <div class="bottom-row"><section class="cycle-panel panel"><span data-t="cycle">CYKLUS SVĚTLA</span><span class="cycle-icon">☼</span><div id="cycle-track" class="cycle-track"></div><span class="cycle-icon moon">☽</span><small id="cycle-label"></small></section><details class="tips panel"><summary data-t="tips">Herní tipy</summary><div class="tips-content"><ul class="tips-list"><li data-t="tipTerrain">Vybírej si barvu bojiště: světlá pole přidají životy Světlu, tmavá Stínu. Na proměnlivých polích sleduj cyklus světla.</li><li data-t="tipPoints">Drž magické body. Figury na nich získávají životy a ovládnutí všech pěti znamená vítězství.</li><li data-t="tipSpells">Kouzly šetři. Každé lze seslat jen jednou; chraň svého mága, aby ti zůstaly další možnosti.</li><li data-t="tipRange">Se střelci si drž odstup. Rytíř a Goblin útočí zblízka, takže se k nim zbytečně nepřibližuj.</li><li data-t="tipCover">Po výstřelu změň pozici a během nabíjení využij pevné kameny jako kryt. Průchozí obrysy střely nezastaví.</li></ul><span id="audio-status" role="status"></span></div></details></div>

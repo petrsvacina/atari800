@@ -34,6 +34,8 @@ Přesun figury na desce se krátce animuje: pozemní figury projdou skutečnou l
 
 Aréna vykresluje původní aktivní pole `320 × 192` (nativní y = 32…223) přes celou dostupnou plochu, s živými svislými ukazateli energie v levém a pravém původním rámu. Horní vodorovné životy a rezervované okraje obrazovky byly odstraněny. Canvas sleduje skutečný poměr stran okna; mění se pouze projekce, nikoli souřadnice nebo kolize bojovníků. Návrat k desce obnoví čtvercové zobrazení.
 
+Při výběru vlastního mága ve fullscreenu se stejný panel sedmi kouzel přesune přímo do levého okraje vedle desky. Obsahuje původní tlačítka, stav použitých/nedostupných kouzel, pokyn pro aktuální cíl i výběr padlé figury pro oživení. Při opuštění fullscreenu se vrací do běžného pravého panelu bez přerušení rozehraného kouzla. Na široké obrazovce využívá prázdný okraj bez změny velikosti desky; při nedostatku místa vyhradí levý sloupec. V aréně, při pauze nebo během přesunu se skryje. Stejné chování platí pro obě strany a oba jazyky; pravidla kouzel se nemění.
+
 - Deska: klikni na vlastní figuru a cílové pole; alternativně šipky a mezerník nebo Enter.
 - Aréna: šipky + mezerník. Pro útok drž zároveň směr. Samotné FIRE spouští plošné útoky Fénixe a Bánší.
 - Druhý hráč v aréně: WASD + Q. V sólové hře za Stín ovládají šipky a mezerník Stín.
@@ -54,6 +56,7 @@ deno run --allow-read tools/test-archon-modern-comfort.mjs
 deno run --allow-read tools/test-archon-modern-fullscreen.mjs
 deno run --allow-read tools/test-archon-modern-music.mjs
 deno run --allow-read tools/test-archon-modern-presentation.mjs
+deno run --allow-read tools/test-archon-modern-spell-panel.mjs
 ```
 
 Build kopíruje pouze nezměněné nativní soubory do nové edice, ověřuje grafické assety a vytváří `assets/art.js` a `game.js`. Zdroj rozhraní je v `app.mjs`, renderer v `renderer.mjs`, moderní pravidla v `comfort.mjs` a řízení zvětšení arény v `fullscreen.mjs`; sestavený skript umožňuje i spuštění ze souboru bez lokálního serveru. Verze obrázků v URL je odvozena z jejich obsahu.

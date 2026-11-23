@@ -6,6 +6,7 @@ import {boardPoint} from './coordinates.mjs';
 import {Renderer,loadArt} from './renderer.mjs';
 import {BoardMotion} from './board-motion.mjs';
 import {arenaCanvasSize} from './arena-layout.mjs';
+import {spellPanelLayout,showFullscreenSpells} from './spell-panel.mjs';
 
 const $=id=>document.getElementById(id),E=globalThis.ArchonEngine,I=globalThis.AtariI18n;
 const english=I.language==='en';
@@ -41,6 +42,7 @@ for(const option of $('first-side').options)option.textContent=I.t(E.sideName(op
 const storage={get(k,fallback){try{return localStorage.getItem('archon-modern-'+k)??fallback;}catch{return fallback;}},set(k,v){try{localStorage.setItem('archon-modern-'+k,v);}catch{}}};
 for(const id of ['mode','first-side','difficulty']){const value=storage.get(id,$(id).value);if([...$(id).options].some(o=>o.value===value))$(id).value=value;$(id).addEventListener('change',()=>{storage.set(id,$(id).value);stamp='';updateUI();});}
 const canvas=$('game'),panel=document.querySelector('.game-panel'),keys=new Set(),preview=new E.Game({mode:'two'});
+const magicPanel=$('magic-panel'),magicHome=$('sidebar'),magicDock=$('fullscreen-spells');let spellsDocked=false;
 let game=null,renderer=null,boardMotion=null,boardRelease=false,paused=false,muted=storage.get('muted','false')==='true',last=0,accumulator=0,boardRepeat=0,boardFire=false,padPause=false,padFire=false,stamp='';
 const storedMusicVolume=Number(storage.get('music-volume','35'));let musicStamp='';
 const music=new TitleMusic({file:'runtime/'+ARCHON_AUDIO.title,volume:Number.isFinite(storedMusicVolume)?storedMusicVolume/100:.35,onChange:musicUI});
@@ -66,7 +68,7 @@ function start(){
 function menu(){boardMotion?.dispose();boardMotion=null;boardRelease=false;clearInput();game=null;paused=false;accumulator=0;panel.classList.remove('is-playing');syncAudio();stamp='';updateUI();}
 function pause(value){if(!game||game.phase==='over')return;paused=value;clearInput();accumulator=0;syncAudio();stamp='';updateUI();}
 function toggleMute(){audio.unlock();muted=!muted;storage.set('muted',String(muted));syncAudio();audioUI();}
-const fullView=new CombatFullscreen(panel,{onChange:active=>{set('fullscreen',tr(active?'fullExit':'fullscreen'));clearInput();}});
+const fullView=new CombatFullscreen(panel,{onChange:active=>{set('fullscreen',tr(active?'fullExit':'fullscreen'));clearInput();stamp='';}});
 function fullscreen(){return fullView.toggle();}
 function confirm(){if(!game||paused||game.aiTurn||boardMotion?.busy)return;if(game.phase==='board')game.selectCell(game.cursor.x,game.cursor.y);flush();}
 $('start').addEventListener('click',()=>paused?pause(false):start());$('pause').addEventListener('click',()=>pause(!paused));$('menu').addEventListener('click',menu);$('mute').addEventListener('click',toggleMute);$('fullscreen').addEventListener('click',fullscreen);
@@ -75,6 +77,7 @@ for(const id of ['music-preview','music-toggle'])$(id).addEventListener('click',
 const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyW','KeyA','KeyS','KeyD','KeyQ']);
 document.addEventListener('keydown',event=>{
  if(event.ctrlKey||event.metaKey||event.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName))return;
+ if(event.code==='Space'&&/^(BUTTON|A|SUMMARY)$/.test(event.target.tagName))return;
  if(game&&!paused&&controls.has(event.code)){event.preventDefault();if(!boardMotion?.busy)keys.add(event.code);}
  if(event.repeat)return;
  if(event.code==='KeyF'){event.preventDefault();fullscreen();}
@@ -118,15 +121,24 @@ function boardInput(primary,delta){
 const spellButtons=new Map(),spellMarks=['↗','✚','☯','⇄','✧','↑','♜'];
 for(const [index,[key,name]]of Object.entries(E.SPELLS).entries()){
  const button=document.createElement('button'),mark=document.createElement('span');button.type='button';button.append(document.createTextNode(I.t(name)));mark.textContent=spellMarks[index];button.append(mark);
- button.addEventListener('click',()=>{if(!game||paused||boardMotion?.busy)return;game.beginSpell(key);flush();updateUI();button.blur();canvas.focus({preventScroll:true});});$('spell-list').append(button);spellButtons.set(key,button);
+ button.addEventListener('click',()=>{if(!game||paused||boardMotion?.busy)return;clearInput();game.beginSpell(key);flush();updateUI();button.blur();canvas.focus({preventScroll:true});});$('spell-list').append(button);spellButtons.set(key,button);
 }
 for(let i=5;i>=0;i--){const chip=document.createElement('i');chip.style.background=`rgb(${38+i*24},${38+i*22},${57+i*20})`;chip.setAttribute('aria-label',String(i));chip.dataset.level=String(i);$('cycle-track').append(chip);}
 function overlay(kicker,title,copy,button){set('overlay-kicker',kicker);set('overlay-title',title);set('overlay-copy',copy);set('start',button);}
+function syncSpellPanel(){
+ const show=showFullscreenSpells(game,{fullscreen:fullView.active,paused,moving:boardMotion?.busy});
+ if(show!==spellsDocked){(show?magicDock:magicHome).appendChild(magicPanel);spellsDocked=show;magicDock.hidden=!show;if(!show)$('screen').style.paddingLeft='';}
+}
+function layoutSpellPanel(){
+ if(!spellsDocked)return;const layout=spellPanelLayout($('screen').getBoundingClientRect()),padding=layout.paddingLeft+'px',width=layout.width+'px';
+ if($('screen').style.paddingLeft!==padding)$('screen').style.paddingLeft=padding;
+ if(magicDock.style.width!==width)magicDock.style.width=width;
+}
 function updateUI(){
  const g=game||preview,battle=!!game?.arena&&game.phase.startsWith('arena');
- fullView.syncCombat(battle);music.sync({arena:battle,muted});
+ fullView.syncCombat(battle);music.sync({arena:battle,muted});syncSpellPanel();
  const selected=battle?g.arena.fighters[g.turn==='light'?0:1]:g.selectedUnit||g.at(g.cursor.x,g.cursor.y);
- const key=[!!game,paused,boardMotion?.busy,g.phase,g.turnNumber,g.turn,g.luminosity,g.cycleIndex,g.cursor.x,g.cursor.y,g.selected,g.message,g.spell?.key,g.spell?.stage,g.spell?.first,g.arena?.fighters.map(f=>f.hp).join(','),g.liveUnits.map(u=>u.id+':'+u.health+':'+u.imprisoned).join(',')].join('|');
+ const key=[!!game,paused,spellsDocked,fullView.active,boardMotion?.busy,g.phase,g.turnNumber,g.turn,g.luminosity,g.cycleIndex,g.cursor.x,g.cursor.y,g.selected,g.message,g.spell?.key,g.spell?.stage,g.spell?.first,g.arena?.fighters.map(f=>f.hp).join(','),g.liveUnits.map(u=>u.id+':'+u.health+':'+u.imprisoned).join(',')].join('|');
  if(key===stamp)return;stamp=key;
  $('setup').hidden=!!game&&g.phase!=='over';
  const controlsLocked=!!game&&g.phase!=='over';$('mode').disabled=controlsLocked;$('first-side').disabled=controlsLocked;$('difficulty').disabled=controlsLocked||$('mode').value==='two';$('pause').disabled=!game||g.phase==='over';set('pause',paused?tr('resume')+' · P':tr('pause'));
@@ -135,6 +147,7 @@ function updateUI(){
  else if(paused)overlay('ARCHON',tr('paused'),tr('pauseCopy'),tr('resume'));
  else if(g.phase==='over')overlay(I.t('KONEC HRY'),g.winner?I.t(E.sideName(g.winner))+(english?' wins.':' vítězí.'):tr('draw'),I.t(g.endReason),tr('newGame'));
  if(game){set('message',I.t(g.message));set('phase-label',battle?I.t('SOUBOJ V ARÉNĚ'):I.t(E.sideName(g.turn)).toUpperCase()+(english?' TO MOVE':' JE NA TAHU'));set('turn-label',I.t(`TAH ${g.turnNumber} · KOLO ${g.round}`));}
+ if(spellsDocked)set('fullscreen-spell-message',I.t(g.message));
  $('screen').classList.toggle('battle-mode',battle);if(!battle&&(canvas.width!==1152||canvas.height!==1152)){canvas.width=1152;canvas.height=1152;}
  canvas.setAttribute('aria-label',english?(battle?'Archon battle arena':'Archon game board'):(battle?'Soubojová aréna Archonu':'Herní deska Archonu'));$('arena-legend').hidden=!battle;
  for(const side of E.SIDES){set(side+'-count',String(g.liveUnits.filter(u=>u.side===side).length));set(side+'-points',g.powerControl[side]+' / 5');}
@@ -155,7 +168,7 @@ function updateUI(){
 function draw(now){
  if(!renderer)return;const g=game||preview,battle=!!game?.arena&&game.phase.startsWith('arena');
  if(battle){const size=arenaCanvasSize($('screen').getBoundingClientRect(),globalThis.devicePixelRatio);if(canvas.width!==size.width||canvas.height!==size.height){canvas.width=size.width;canvas.height=size.height;}renderer.arena(canvas,g,{now});}
- else renderer.board(canvas,g,{now,interactive:!!game&&!paused&&!boardMotion?.busy,motion:boardMotion?.visual});
+ else{layoutSpellPanel();renderer.board(canvas,g,{now,interactive:!!game&&!paused&&!boardMotion?.busy,motion:boardMotion?.visual});}
 }
 function frame(now){
  const delta=Math.min(100,Math.max(0,now-last||0));last=now;const current=input();boardInput(current.primary,delta);
