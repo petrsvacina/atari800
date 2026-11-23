@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111018"><meta name="description" content="Archon v novém pixelartovém kabátě. Původní strategie, kouzla a souboje Světla a Stínu.">
+  <title>ARCHON — Světlo a Stín</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261123-tips1"><link rel="stylesheet" href="../shared/touch-joystick.css">
+  <script defer src="runtime/i18n.js"></script><script defer src="runtime/assets/rules.js"></script>
+  <script defer src="runtime/assets/sprites.js"></script><script defer src="runtime/assets/mechanics.js"></script>
+  <script defer src="runtime/assets/audio.js"></script><script defer src="runtime/arena.js"></script>
+  <script defer src="runtime/board-ai.js"></script><script defer src="runtime/engine.js"></script><script defer src="runtime/audio.js"></script>
+  <script defer src="assets/art.js"></script><script defer src="../shared/touch-joystick.js"></script>
+  <script defer src="game.js?v=20261123-tips1"></script>
+</head>
+<body>
+<div class="world-shade"></div>
+<div class="shell">
+  <header class="masthead"><a class="brand" href="index.html">ARCHON<span data-t="subtitle">SVĚTLO A STÍN</span></a><div class="masthead-right"><span class="edition" data-t="edition">NOVÁ PIXELARTOVÁ EDICE</span><a id="language" href="?lang=en">EN</a><a class="classic-link" href="../archon/" data-t="classic">Původní Atari verze</a></div></header>
+  <main>
+    <div class="play-layout" id="play-area">
+      <section class="game-panel" aria-label="Archon">
+        <div class="game-heading"><span id="phase-label">SVĚTLO A STÍN</span><span id="turn-label">STRATEGIE A SOUBOJ</span></div>
+        <div class="screen" id="screen">
+          <canvas id="game" width="1152" height="1152" tabindex="0" aria-label="Herní deska Archonu"></canvas>
+          <div class="overlay" id="overlay"><div class="overlay-inner"><p class="eyebrow" id="overlay-kicker">ARCHON</p><h1 id="overlay-title">Světlo proti Stínu.</h1><p id="overlay-copy">Strategie na desce. Reflexy v aréně.</p><div id="setup" class="setup"><label for="mode" data-t="mode">Režim</label><select id="mode"><option value="light">Světlo proti počítači</option><option value="dark">Stín proti počítači</option><option value="two">Dva hráči</option></select><label for="first-side" data-t="first">Začíná</label><select id="first-side"><option value="light">Světlo</option><option value="dark">Stín</option></select><label for="difficulty" data-t="difficulty">Obtížnost</label><select id="difficulty"><option value="easy">Pohodová</option><option value="normal">Vyvážená</option><option value="original">Původní AI</option></select></div><button class="primary" id="start" disabled>Načítám grafiku…</button><p class="load-status" id="load-status" role="status"></p></div></div>
+        </div>
+        <div id="arena-legend" class="arena-legend" hidden><span><i class="solid"></i><b data-t="solid">Pevná</b></span><span><i class="slow"></i><b data-t="slow">Zpomaluje</b></span><span><i class="ghost"></i><b data-t="ghost">Průchozí</b></span></div>
+        <div id="touch" class="touch-controls"></div>
+        <p class="message" id="message" role="status">Vyber stranu a vstup do hry.</p>
+        <div class="toolbar"><button id="cancel" data-t="cancel" disabled>Zrušit výběr · Esc</button><div class="tools"><button id="pause" data-t="pause" disabled>Pauza · P</button><button id="mute" aria-pressed="false" data-t="sound">Zvuk · M</button><button id="music-toggle" aria-pressed="false" data-t="musicShort">Hudba</button><button id="menu" data-t="menu">Nová hra · R</button><button id="fullscreen" data-t="fullscreen">Celá obrazovka · F</button></div></div>
+      </section>
+      <aside class="sidebar">
+        <section class="factions panel"><div class="faction light"><span class="faction-mark">☼</span><div><h2 data-t="light">SVĚTLO</h2><strong id="light-count">18</strong><small id="light-points">0 / 5</small></div></div><span class="versus">/</span><div class="faction dark"><div><h2 data-t="dark">STÍN</h2><strong id="dark-count">18</strong><small id="dark-points">0 / 5</small></div><span class="faction-mark">☽</span></div></section>
+        <section class="unit-panel panel"><div class="unit-pair"><div class="portrait-wrap light"><canvas id="portrait-light" width="256" height="256" aria-label="Světlá figura"></canvas><span id="portrait-light-name">RYTÍŘ</span></div><div class="portrait-wrap dark"><canvas id="portrait-dark" width="256" height="256" aria-label="Temná figura"></canvas><span id="portrait-dark-name">GOBLIN</span></div></div><div class="unit-details"><p id="unit-side" class="eyebrow">VYBRANÁ FIGURA</p><h2 id="unit-name">Rytíř</h2><div class="stats"><div><span data-t="health">ŽIVOTY</span><b id="unit-health">—</b></div><div><span data-t="attack">ÚTOK</span><b id="unit-damage">—</b></div><div><span data-t="move">POHYB</span><b id="unit-move">—</b></div></div><p id="terrain-note" class="terrain-note"></p></div></section>
+        <section class="magic-panel panel"><div class="section-heading"><h2 data-t="spells">SEDM KOUZEL</h2><span class="small-sigil">✦</span></div><div id="spell-list" class="spell-list"></div><div id="revive-list" hidden><h3 data-t="revive">Koho chceš oživit?</h3><div id="revive-options"></div></div><p class="magic-note" data-t="spellHint">Každé kouzlo jednou za hru. Magické body chrání před kouzly.</p></section>
+      </aside>
+    </div>
+    <div class="bottom-row"><section class="cycle-panel panel"><span data-t="cycle">CYKLUS SVĚTLA</span><span class="cycle-icon">☼</span><div id="cycle-track" class="cycle-track"></div><span class="cycle-icon moon">☽</span><small id="cycle-label"></small></section><details class="tips panel"><summary data-t="tips">Herní tipy</summary><div class="tips-content"><ul class="tips-list"><li data-t="tipTerrain">Vybírej si barvu bojiště: světlá pole přidají životy Světlu, tmavá Stínu. Na proměnlivých polích sleduj cyklus světla.</li><li data-t="tipPoints">Drž magické body. Figury na nich získávají životy a ovládnutí všech pěti znamená vítězství.</li><li data-t="tipSpells">Kouzly šetři. Každé lze seslat jen jednou; chraň svého mága, aby ti zůstaly další možnosti.</li><li data-t="tipRange">Se střelci si drž odstup. Rytíř a Goblin útočí zblízka, takže se k nim zbytečně nepřibližuj.</li><li data-t="tipCover">Po výstřelu změň pozici a během nabíjení využij pevné kameny jako kryt. Průchozí obrysy střely nezastaví.</li></ul><span id="audio-status" role="status"></span></div></details></div>
+    <section class="music-panel panel" aria-labelledby="music-heading"><div class="music-intro"><p class="eyebrow" data-t="musicEyebrow">HUDBA ARCHONU</p><h2 id="music-heading" data-t="musicTitle">Původní melodie. Nová partie.</h2><p data-t="musicCopy">Pusť si původní titulní hudbu i při hraní. Během souboje se ztiší, aby vynikly zvuky arény.</p></div><div class="music-controls"><button id="music-preview" class="music-play" aria-pressed="false" data-t="musicPlay">Přehrát hudbu</button><label class="music-volume" for="music-volume"><span data-t="musicVolume">Hlasitost hudby</span><input id="music-volume" type="range" min="0" max="100" value="35"><output id="music-volume-value" for="music-volume">35 %</output></label><p id="music-status" class="music-status" role="status"></p></div></section>
+    <div class="reference-layout" id="game-guide">
+      <section class="panel guide"><div class="section-heading"><h2>DVA DRUHY SOUBOJE</h2></div><div class="guide-columns"><div><h3>Na desce</h3><p>Klikni na vlastní figuru a pak na zvýrazněné pole. Nebo pohybuj kurzorem šipkami a potvrzuj <kbd>SPACE</kbd> / <kbd>ENTER</kbd>. Pozemní figury nesmějí přes jiné figury; létající je přeskočí.</p><p>Útok na nepřítele otevře arénu. Barva napadeného pole přidá příslušné straně dočasné životy.</p></div><div><h3>V aréně</h3><p><b>Světlo:</b> šipky + <kbd>SPACE</kbd>.<br><b>Stín:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>Q</kbd>.</p><p>V sólové hře vždy ovládáš svou stranu šipkami a mezerníkem. Pro útok drž směr společně s FIRE. Postava při míření stojí; samotné FIRE spouští plošný útok Fénixe a Bánší. Zvuk oznámí dobití zbraně.</p></div><div><h3>Proměnlivá síla</h3><p>Po tahu obou stran se mění proměnlivá pole. Magický bod léčí svou figuru o jeden život za celé kolo. Vlastní vrchol světla či tmy léčí celou příslušnou armádu.</p><p>Vítězí všech pět bodů, vyřazení armády nebo uvěznění poslední soupeřovy figury.</p></div></div><p class="modern-guide-note" data-t="modernGuide">Pevné kameny blokují, jantarové zpomalují a průchozí poznáš podle přerušovaného obrysu. Aréna se při souboji zvětší automaticky.</p><p class="muted">Podporované jsou i standardní gamepady a dotykové ovládání. Při přepnutí okna se hra pozastaví.</p></section>
+      <section class="panel bestiary"><div class="section-heading"><h2>TVÁŘE ARCHONU</h2></div><div class="bestiary-tabs"><button id="army-light" data-army="light" type="button" class="selected" aria-pressed="true">SVĚTLO</button><button id="army-dark" data-army="dark" type="button" aria-pressed="false">STÍN</button><button id="army-elemental" data-army="elemental" type="button" aria-pressed="false">ELEMENTÁLOVÉ</button></div><p class="bestiary-note" data-t="bestiaryNote">Základní hodnoty figur. Barva pole přidává v aréně dočasné životy.</p><div id="bestiary" class="bestiary-grid"></div></section>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+  <footer><span>ARCHON · FREE FALL / ELECTRONIC ARTS · 1983</span><span data-t="footer">Nová grafika · Původní herní jádro · NTSC</span></footer>
+</div>
+</body></html>

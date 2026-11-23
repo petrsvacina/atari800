@@ -1,0 +1,74 @@
+# Archon — moderní pixelartová edice
+
+Samostatná hratelná edice ve stylu náhledu č. 2, vybraném uživatelem 23. 11. 2026, určená pro https://archon.gmork.cz/. Uživatel následně výslovně povolil zjemnění obtížnosti, moderní kolize a změnu rozhraní v této edici. Lokálně lze otevřít `index.html` přímo v prohlížeči. K dispozici je čeština, angličtina (`?lang=en`), hra proti původní AI za obě strany i dva hráči.
+
+Nový vzhled obsahuje všech 20 druhů jednotek včetně elementálů, 16 výtvarných snímků na typ, portréty, kamennou desku se skutečným rozložením polí a pěti magickými body, arénu a responzivní rozhraní. Sedm kouzel používá přímo původní stavový automat stávajícího portu. Pravý panel obsahuje postavy a kouzla; původní náhled arény byl odstraněn. Aréna se při střetu automaticky zvětší přes celé okno a po výsledku se vrátí k desce. Prohlížečový fullscreen se navíc použije, pokud právě probíhá povolené uživatelské gesto; při tahu AI funguje i bez něj zvětšení přes okno. Ruční F/Esc má přednost a předchozí ruční fullscreen zůstává zachovaný.
+
+## Co zůstává stejné
+
+`runtime/` obsahuje 11 souborů překopírovaných beze změny z `../archon/`: pravidla, mechaniky arény, původní bitmapy pro kolize, AI, herní jádro, zvukové tabulky, zvukový přehrávač, překlad a dvě hudební stopy. SHA-256 je v `runtime-provenance.json`. Ve hře neběží emulátor původního CPU. Časování zůstává `1789790 / (114 × 262)`, přibližně 59,923 Hz.
+
+Herní souřadnice, generátor rozmístění překážek a původní základní tabulky zůstávají zachované. `comfort.mjs` je samostatná, uživatelem schválená adaptace: překážky mají jednotný kulatý obrys pro kresbu, chodidla i kontakt střel, pohyb se kontroluje předem a při kolizi klouže po volné ose místo Atari skoku na mřížku. Pokud kámen ztuhne pod figurou, lze z něj vyjít; po opuštění do něj nelze znovu vejít. Stejné podmínky platí pro člověka i AI. Maska zásahu postavy a zbraně proti postavám zůstává původní, stejně jako rychlost jednotek, životy a poškození. Barvy a průchodnost se dál mění podle původních registrů. Pevné kameny jsou světlé, zpomalující jantarové a průchozí mají přerušovaný obrys.
+
+## Pravidla, přehled postav a hudba
+
+Pod hrou jsou převzaté popisy „Dva druhy souboje“ (deska, aréna a proměnlivá síla) a „Tváře Archonu“. Přehled se přepíná mezi Světlem, Stínem a Elementály. Obsahuje všech 20 druhů s novými ikonami, základními životy, útokem a původními herními tipy; hodnoty se čtou ze skutečných tabulek. Popisy jsou dostupné česky i anglicky.
+
+Samostatný přehrávač používá beze změny původní `runtime/assets/audio/title.mp3`. Spustí se jen tlačítkem; funguje i během hry a má vlastní hlasitost, která se ukládá. Tlačítko Hudba je také v herní liště a fullscreenu. V aréně se hlasitost plynule stáhne na 38 % zvolené úrovně a po boji se obnoví. Globální M ztlumí hudbu i efekty. Hudební přehrávač používá přímo lokální HTML audio, aby fungoval i po otevření ze souboru; nemění původní soubor ani zvukový runtime.
+
+## Tři obtížnosti
+
+Obtížnost se volí před začátkem hry a ukládá se samostatně pro moderní edici. Výchozí je Pohodová. Mění soubojovou AI; strategie na desce zůstává původní.
+
+| Volba | Zpoždění vnímání soupeře | Dodatečná reakce při míření | Pauza navíc mezi útoky |
+| --- | --- | --- | --- |
+| Pohodová | 28 aktualizací, asi 467 ms | 12 aktualizací | 35 aktualizací |
+| Vyvážená | 12 aktualizací, asi 200 ms | 6 aktualizací | 12 aktualizací |
+| Původní AI | žádné | žádná | žádná |
+
+AI v lehčích volbách vidí historickou polohu, nabití a stav soupeřovy zbraně. Životy, síla zásahů a původní nabíjení zbraní jsou stejné na všech obtížnostech. Pauza navíc platí také pro Fénixe a Bánší. Původní AI používá původní rozhodovací rutinu bez umělých prodlev, avšak stále s moderními kolizemi této edice. Označení tedy neznamená úplnou hratelnost 1:1 s Atari.
+
+## Ovládání
+
+- Deska: klikni na vlastní figuru a cílové pole; alternativně šipky a mezerník nebo Enter.
+- Aréna: šipky + mezerník. Pro útok drž zároveň směr. Samotné FIRE spouští plošné útoky Fénixe a Bánší.
+- Druhý hráč v aréně: WASD + Q. V sólové hře za Stín ovládají šipky a mezerník Stín.
+- P: pauza, F: fullscreen, M: zvuk, R: nová hra, Esc: zrušení výběru nebo pauza.
+- Mobil: společný virtuální joystick a FIRE. Fullscreen zahrnuje i jejich ovládací panel.
+
+## Build a kontrola
+
+Z kořene projektu:
+
+```sh
+python3 tools/build_archon_modern.py
+python3 tools/build_archon_modern.py --check
+deno run --allow-read tools/test-archon-modern-core.mjs
+deno run --allow-read tools/test-archon-modern-coordinates.mjs
+deno run --allow-read tools/test-archon-modern-host.mjs
+deno run --allow-read tools/test-archon-modern-comfort.mjs
+deno run --allow-read tools/test-archon-modern-fullscreen.mjs
+deno run --allow-read tools/test-archon-modern-music.mjs
+```
+
+Build kopíruje pouze nezměněné nativní soubory do nové edice, ověřuje grafické assety a vytváří `assets/art.js` a `game.js`. Zdroj rozhraní je v `app.mjs`, renderer v `renderer.mjs`, moderní pravidla v `comfort.mjs` a řízení zvětšení arény v `fullscreen.mjs`; sestavený skript umožňuje i spuštění ze souboru bez lokálního serveru. Verze obrázků v URL je odvozena z jejich obsahu.
+
+Test jádra opět spouští původní fixture sady proti kopii runtime: 27 herních kontrol, 10 zvukových kontrol, 114 původních arénových záznamů / 953 360 porovnání, 768 AI rozhodnutí, 44 tahů, 2 592 kouzelných cílů, 167 AI dispatchů a 12 rasterových jader / 161 896 stavových porovnání. Samostatně se ověřují souřadnice všech 81 polí v pěti velikostech. Host test spouští skutečný sestavený frontend s reálným jádrem v obou jazycích a ověřuje legální napadení, ovládání, události zvuku, pauzu, vyčištění držených kláves, kouzla a sólo za Stín.
+
+Nové testy ověřují prediktivní kolize, klouzání, celočíselné souřadnice, zhmotnění překážky při aktualizaci 256, zpomalování, shodu zaoblené překážky s kontaktem střel, všechna tři zpoždění AI, pauzy pro 20 typů, vlastnictví fullscreenu, ruční zrušení, odmítnuté nativní API a pozdě dokončený přechod.
+
+## Přiznané limity prototypu
+
+Přejímá známá neověřená místa stávajícího portu popsaná v `../research/archon/PORTING.md`. Shoda kopírovaného jádra sama neprokazuje úplnou shodu s Atari ve všech situacích.
+
+Nová grafika je výtvarná interpretace. Animační snímky 11/13 mají u některých typů přípravné nebo opakované přímé útoky místo dopracovaných šikmých póz. Jejich načasování a směr skutečné zbraně dál řídí původní mechanika. Animace a čitelnost jednotlivých soubojových efektů jsou určené k dalšímu vizuálnímu doladění. Nové obrázky nemají pixelově totožný obrys s původními kolizními maskami.
+
+U první verze byl v Edge ručně ověřen start, legální otevření B5–D5 / H5–F5 / D5×F5, přechod do arény, pohyb a fullscreen včetně návratu. U aktuálních úprav byl zobrazen zkrácený panel a výběr obtížností v Edge. Automatické testy moderní adaptace prošly také 120 generovanými souboji / 96 051 aktualizacemi přes všech 20 typů, tři obtížnosti a obě lidské strany. Ruční dokončení nového souboje přes ovládání prohlížeče nyní znemožnila chyba nástroje `noWindowsAvailable`; návraty z arény včetně varianty WebKit byly ověřeny automaticky. Ověření úzkého rozložení není testem fyzického dotykového zařízení. Safari, konkrétní gamepad a všechny nové animační pózy vyžadují ještě skutečné uživatelské vyzkoušení.
+
+## Grafické zdroje
+
+Všechny nové bitmapy byly vytvořeny vestavěným ImageGen v režimu generování podle referenčního náhledu `../research/archon-modern/previews/02-modern-pixel-art.png`. Produkční soubory jsou v `assets/units/` a `assets/scenery/`. Původní generované atlasy jsou zachované v `../research/archon-modern/unit-assets-source/`, původní scenery/portrait atlasy v `assets/scenery/`.
+
+Přesné prompty, reference, provenance, výtvarné limity a kontrolní listy jsou v `../research/archon-modern/unit-assets-prompts.json`, `../research/archon-modern/unit-assets-report.json`, `../research/archon-modern/scenery-prompts.md` a `../research/archon-modern/scenery-assets.json`. Reprodukce extraktoru postav používá `/opt/homebrew/bin/python3.11` s Pillow; pro běžný build je dostatečný systémový Python bez Pillow.
+
+Balení a první nasazení samostatného webu popisuje `../research/archon-modern/DEPLOYMENT.md`; skutečná nasazení zaznamenávají release JSON v témže adresáři. Klasický Archon zůstává na https://atari800.gmork.cz/hry/archon/.

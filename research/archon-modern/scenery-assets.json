@@ -1,0 +1,27 @@
+{
+  "generator": "built-in imagegen",
+  "reference": "research/archon-modern/previews/02-modern-pixel-art.png",
+  "prompts": "research/archon-modern/scenery-prompts.md",
+  "originalFiles": {
+    "background.png": "/Users/gmork/.codex/generated_images/01a2099c-9832-7460-a2aa-206226249b23/exec-b3a0ef05-6a5d-419e-988a-a20143bc9678.png",
+    "portraits.png": "/Users/gmork/.codex/generated_images/01a2099c-9832-7460-a2aa-206226249b23/exec-cb0d4123-458f-46e8-ba61-9ad093fd1247.png",
+    "arena-floor.png": "/Users/gmork/.codex/generated_images/01a2099c-9832-7460-a2aa-206226249b23/exec-d5ca4e31-89b4-4338-8d7d-a1ff39316ce5.png"
+  },
+  "retainedOriginals": [
+    "archon-modern/assets/scenery/background.png",
+    "archon-modern/assets/scenery/portraits.png",
+    "archon-modern/assets/scenery/arena-floor.png"
+  ],
+  "normalization": "Square cell crop with two pixel inset; FFmpeg nearest-neighbour to192\u00d7192. Original atlas retained.",
+  "manifest": "archon-modern/assets/scenery/manifest.json",
+  "visualReview": {
+    "background": "Inspected: side-anchored Light and Dark figures/castles, restrained empty central stone atmosphere, no text/board/UI.",
+    "portraits": "Inspected original20-cell sheet and normalized192px contact sheet: all original subjects in exact5\u00d74 row-major order; isolated cells, no text/borders/gutters.",
+    "arenaFloor": "Inspected: overhead neutral stone across full image, no figures, obstacles or UI. Suitable for runtime tint and original obstacle masks."
+  },
+  "contactSheet": "research/archon-modern/scenery-portraits-contact.png",
+  "limitations": [
+    "New decorative artwork is an interpretation of the selected concept, not original Atari graphics.",
+    "Arena floor is seamless-looking; its opposite edges are not mathematically matched."
+  ]
+}

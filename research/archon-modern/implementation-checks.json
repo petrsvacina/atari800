@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-23",
+  "status": "local playable visual prototype",
+  "chosenStyle": 2,
+  "nativeRuntimeFilesUnchanged": 11,
+  "nativeCoreSource": "archon/",
+  "buildCheck": true,
+  "hostLanguages": [
+    "cs",
+    "en"
+  ],
+  "coordinateRoundtrips": 2025,
+  "unitTypes": 20,
+  "artFrames": 320,
+  "nativeFixtureSuites": [
+    "test-archon.mjs",
+    "test-archon-audio.mjs",
+    "test-archon-original.mjs",
+    "test-archon-raster.mjs"
+  ],
+  "visualBrowser": "Microsoft Edge",
+  "deployed": false,
+  "knownArtLimits": [
+    "Diagonal attack poses 11/13 are not complete for all types",
+    "Modern art silhouette is different from original collision mask",
+    "Combat visual effects need further artistic review"
+  ],
+  "inheritedFidelityLimits": "research/archon/PORTING.md",
+  "modernGameplayAdapter": "archon-modern/comfort.mjs",
+  "userAuthorisedGameplayChanges": true,
+  "difficultyLevels": [
+    "easy",
+    "normal",
+    "original"
+  ],
+  "defaultDifficulty": "easy",
+  "arenaOverviewRemoved": true,
+  "automaticCombatFullscreen": true,
+  "obstacleMovement": "predictive round-foot collision and axis sliding",
+  "weaponTerrain": "rounded stones, same geometry as rendering",
+  "nativeUnitHitMasksUnchanged": true,
+  "modernCombatSimulations": 120,
+  "modernSimulationUpdates": 96051,
+  "latestBrowserQA": "Compact panel and difficulty control visible in Edge; subsequent manual playthrough blocked by CUA noWindowsAvailable. Fullscreen transitions tested in host including Promise/void WebKit.",
+  "referenceGuide": true,
+  "bestiaryTabs": [
+    "light",
+    "dark",
+    "elemental"
+  ],
+  "bestiaryTypes": 20,
+  "soundtrackPlayer": {
+    "source": "runtime/assets/audio/title.mp3",
+    "originalFileUnchanged": true,
+    "autoplay": false,
+    "independentVolume": true,
+    "arenaGain": 0.38,
+    "toolbarControl": true
+  },
+  "guideMusicBrowserQA": "Edge: Czech guide visible, Elementals tab switches to 4 correct types, original soundtrack entered playing state; English guide and faces translated; music stopped before leaving test.",
+  "portraitLayout": {
+    "squareArtwork": true,
+    "objectFit": "contain",
+    "captionOutsideArtwork": true,
+    "desktopColumns": "equal height with stretched middle unit panel",
+    "mobile": "natural stacked height"
+  }
+}

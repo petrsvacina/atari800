@@ -1,0 +1,10 @@
+{
+  "types": 20,
+  "frames": 320,
+  "alphaZeroPixels": 3970430,
+  "alphaOpaquePixels": 495,
+  "stripPngBytes": 4365760,
+  "checks": "all cells nonempty, isolated, transparent, no edge contact, bottom y120",
+  "alphaNearOpaquePixels": 898193,
+  "visualReview": "All five source atlases and all 320 final cells inspected across four review sheets."
+}

@@ -1,0 +1,19 @@
+{
+  "source": "../archon",
+  "nativeCoreUnchanged": true,
+  "modernGameplayAdapter": "comfort.mjs",
+  "gameplayIdenticalToClassic": false,
+  "files": {
+    "assets/rules.js": "987e039bf9b9eff5f545ba7bfc55db3f63659eaad9642a21d146adb7a369ca51",
+    "assets/sprites.js": "423e0d2daeb14b7d5b6cbe19edf50a736d7dd2dced8f46ce82563882c36476a4",
+    "assets/mechanics.js": "acec1a23af1bdec15e550548f04eb092df1ade2716dbc4526e8f1f8206dbf1f8",
+    "assets/audio.js": "5062e4f920b72cfab9e46f9d765d603a4c90bdd678bdbeee9b0d3c51a6e94b16",
+    "arena.js": "e14649be1add6c53d890fbfc030d00ff5390f4adb613eac9a911933302ae3416",
+    "board-ai.js": "87f2694af6d554ed7deb7e5d2d3779b48e81b1dfb921b59f3e1f28d07fe93189",
+    "engine.js": "34b31e75260a9ae60155dad5be1283ca7f3d549a5e3c892437d31460a9325a3d",
+    "audio.js": "d129505603ca215ad1c48071795980c324d81e855181d93ad4d087c05d28e9be",
+    "i18n.js": "71a8a80ddd5596f53dc3ca5caf87354cca1f43103151a997b76cfcb733d98c07",
+    "assets/audio/title.mp3": "fdd57767b24b2bad326de0372b60a23200a896f8e9144ed9a638262f1b92dd68",
+    "assets/audio/result.mp3": "cea2cfc74ef1aead1eec97fe79d664090a3626ed2b971cdf6f15381251fb92a2"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "generator": "built-in imagegen",
+  "style": "modern-pixel-art",
+  "background": {
+    "file": "background.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "173180af560295ca2e8802b273161c4070b0a5ed664d62fd18775752b28b60be"
+  },
+  "arenaFloor": {
+    "file": "arena-floor.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "9c977a818c5d5f939e421409ce9e20381788f78c841ee8f11ad329147b141259"
+  },
+  "portraitAtlas": {
+    "file": "portraits.png",
+    "width": 1402,
+    "height": 1122,
+    "sha256": "fd859a05fb57b858ddc01b3b29a493aaa00ecd58a2eb6ecc09abfaaa127f6bba",
+    "columns": 5,
+    "rows": 4
+  },
+  "portraits": [
+    {
+      "id": 0,
+      "name": "unicorn",
+      "file": "portrait-00.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "05a95eddff60dbe60f684958363a2fb4e2ddec7dd5a34368864d48edabe3b48d",
+      "atlasRect": {
+        "x": 2,
+        "y": 2,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 1,
+      "name": "wizard",
+      "file": "portrait-01.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "ec039f5bc84793a811f0e270fbf75c56c4cb0e47545bc7c36ea91486cbdfa5b9",
+      "atlasRect": {
+        "x": 282,
+        "y": 2,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 2,
+      "name": "archer",
+      "file": "portrait-02.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "4a9b55cd4f73519027bdb331377361c64e4c51f009f5e3b0e497a23f932cabde",
+      "atlasRect": {
+        "x": 563,
+        "y": 2,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 3,
+      "name": "golem",
+      "file": "portrait-03.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "495de3094fe2f3aac23080b5bf12003dd4819fd440a0bf07b412087c86a40de9",
+      "atlasRect": {
+        "x": 843,
+        "y": 2,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 4,
+      "name": "valkyrie",
+      "file": "portrait-04.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "b291568b018617def43085af3c02704cd19f9ac87d6d0e59b455935eb5ec9fa9",
+      "atlasRect": {
+        "x": 1124,
+        "y": 2,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 5,
+      "name": "djinni",
+      "file": "portrait-05.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "3c770bcb47bccafbe71ce1b158861f3acbbceda96d848be73e3e5ce15d424824",
+      "atlasRect": {
+        "x": 2,
+        "y": 282,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 6,
+      "name": "phoenix",
+      "file": "portrait-06.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "260532fbf46a6c73b4e1fce7e970b109e1db78b2f39ba8667546dfa973216022",
+      "atlasRect": {
+        "x": 282,
+        "y": 282,
+        "width": 277,
+        "height": 277
+      }
+    },
+    {
+      "id": 7,
+      "name": "knight",
+      "file": "portrait-07.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "e0f178ee0bf5e2ca0db1ede9629f435861dec8ff60f43dd0ee4d0e85bfe00597",
+      "atlasRect": {
+        "x": 563,
+        "y": 282,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 8,
+      "name": "basilisk",
+      "file": "portrait-08.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "80a5448a08a40c5dca5758dcb6d2400cf0c5674fa6dd0ee00b1fd8ba4d791b2c",
+      "atlasRect": {
+        "x": 843,
+        "y": 282,
+        "width": 277,
+        "height": 277
+      }
+    },
+    {
+      "id": 9,
+      "name": "sorceress",
+      "file": "portrait-09.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "f20dad36727c34f49e71f02a1499f62977f8c2082b08cf1324f5d44c2e1897e3",
+      "atlasRect": {
+        "x": 1124,
+        "y": 282,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 10,
+      "name": "manticore",
+      "file": "portrait-10.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "813d15ae4429e61021f689ec52aff0c60e5c4e8277088927231d265c6b0390eb",
+      "atlasRect": {
+        "x": 2,
+        "y": 563,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 11,
+      "name": "troll",
+      "file": "portrait-11.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "558f02255e03b356b0265fe9e2882bfc9b649879fe17c5a5db5ab0a193ec81eb",
+      "atlasRect": {
+        "x": 282,
+        "y": 563,
+        "width": 277,
+        "height": 277
+      }
+    },
+    {
+      "id": 12,
+      "name": "shapeshifter",
+      "file": "portrait-12.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "253c0b736917cbeba2cd9903f3ac506aa66dbdbdaa00f5c7ff85208182e4c527",
+      "atlasRect": {
+        "x": 563,
+        "y": 563,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 13,
+      "name": "dragon",
+      "file": "portrait-13.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "6e4c8f8968bc6f797ee54c5945015c0ea6526c758330d0f0c87ca13af8aed53f",
+      "atlasRect": {
+        "x": 843,
+        "y": 563,
+        "width": 277,
+        "height": 277
+      }
+    },
+    {
+      "id": 14,
+      "name": "banshee",
+      "file": "portrait-14.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "f4ed08c6317c24084093c10eeded4ee0a9f2188e5619ad3c4902965e9c5c871b",
+      "atlasRect": {
+        "x": 1124,
+        "y": 563,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 15,
+      "name": "goblin",
+      "file": "portrait-15.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "991111ff6d0f83f2fa430871d2620cdb692f16918d166df87d87623d655afd57",
+      "atlasRect": {
+        "x": 2,
+        "y": 844,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 16,
+      "name": "air",
+      "file": "portrait-16.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "5ceb57788209a15e3c5a292a10bc0e24609cfc57f40c9c599a7f08834fcc2122",
+      "atlasRect": {
+        "x": 282,
+        "y": 844,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 17,
+      "name": "fire",
+      "file": "portrait-17.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "e385a63e1085cb9bd713abd425a731be5fed10dfabba006bb637b1c0f5eb58ca",
+      "atlasRect": {
+        "x": 563,
+        "y": 844,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 18,
+      "name": "earth",
+      "file": "portrait-18.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "094cd6a3fc79216fb6a84afaa8f4bec26995496c90fb2da48fe2147db2d61ee6",
+      "atlasRect": {
+        "x": 843,
+        "y": 844,
+        "width": 276,
+        "height": 276
+      }
+    },
+    {
+      "id": 19,
+      "name": "water",
+      "file": "portrait-19.png",
+      "width": 192,
+      "height": 192,
+      "sha256": "4eddb0df2a0063dc7aa73a57a28cbbe62389698279372b5a95028a0d033a9d51",
+      "atlasRect": {
+        "x": 1124,
+        "y": 844,
+        "width": 276,
+        "height": 276
+      }
+    }
+  ]
+}

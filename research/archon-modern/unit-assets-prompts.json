@@ -1,0 +1,87 @@
+{
+  "generator": "built-in imagegen",
+  "reference": "previews/02-modern-pixel-art.png",
+  "transparent": true,
+  "groups": [
+    {
+      "name": "light-humanoids",
+      "ids": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "subjects": [
+        "ivory-robed elderly LIGHT WIZARD with pointed white hat, warm gold trim and a luminous staff",
+        "LIGHT ARCHER with short white cloak, a bow and quiver, ivory and warm gold details",
+        "LIGHT VALKYRIE with winged silver helmet, light armour and a long spear",
+        "LIGHT KNIGHT in silver plate with gold sun insignia, blue cape, sword and shield"
+      ],
+      "prompt": "Asset type: production transparent animation sprite atlas for a playable high-detail pixel-art Archon remake.\nUse the supplied image ONLY as style reference for the pixel-art characters, palette and finish. REPLACE its entire interface/composition with the sprite sheet specified here. Do not include any part of the board, portraits, letters or UI.\nA single SQUARE RGBA image, preferably 2048 by 2048 pixels, divided mathematically into EXACTLY 8 EQUAL COLUMNS and EXACTLY 8 EQUAL ROWS. Total exactly 64 sprites. The grid cells are implicit; no visible lines, frames, labels, text or numbering. All background pixels truly transparent, no checkerboard.\nEach of FOUR distinct characters receives exactly TWO consecutive complete rows =16 animation cells. Character 1 occupies rows1-2, character2 rows3-4, character3 rows5-6, character4 rows7-8. Each row must contain exactly eight separate full-body sprites. No sprite may cross a cell boundary.\nWithin each pair of rows, read frames left to right, then down, from 0 through15:\n0,1,2,3: four consecutive walking poses FACING RIGHT, feet/limbs alternate in a usable walk cycle.\n4,5,6: three walking poses facing DOWN towards the viewer.\n7,8,9: three walking poses facing UP away from the viewer.\n10: attack towards UP, 11: recovery towards UP.\n12: attack towards RIGHT, 13: recovery towards RIGHT.\n14: attack towards DOWN.\n15: resting pose facing RIGHT.\nUse a consistent orthographic three-quarter-overhead RPG camera and same body scale across the entire atlas. Characters must be recognizable full-body game sprites rather than portraits. Same costume, face, weapons, proportions, palette and lighting in every frame of a character. Detailed but crisp intentional pixel clusters, not vector shapes, not smooth painted illustration, not photorealistic, no motion blur.\nFor each cell place the character centred horizontally, with its soles/base on a consistent anchor near the bottom, and leave at least 12 percent empty margin on every side. At a 256x256 cell, all nontransparent content must lie within x=30..226,y=20..232; centre x128, foot/base y232. No cast shadow extending into neighbouring cells. Keep oversized wings/weapons fully inside the cell. Each sprite should read as a coherent 64x64 pixel-art drawing enlarged with hard nearest-neighbor pixel edges. No decorative particles beyond its own cell.\nFour characters in exact top-to-bottom pair-of-rows order:\n1. Rows 1-2: ivory-robed elderly LIGHT WIZARD with pointed white hat, warm gold trim and a luminous staff.\n2. Rows 3-4: LIGHT ARCHER with short white cloak, a bow and quiver, ivory and warm gold details.\n3. Rows 5-6: LIGHT VALKYRIE with winged silver helmet, light armour and a long spear.\n4. Rows 7-8: LIGHT KNIGHT in silver plate with gold sun insignia, blue cape, sword and shield."
+    },
+    {
+      "name": "light-creatures",
+      "ids": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "subjects": [
+        "white UNICORN with golden horn and silver mane, clearly a four-legged horse",
+        "LIGHT GOLEM made of ivory stone blocks and gold runic seams, bulky nonhuman stone giant",
+        "LIGHT DJINNI, pale turquoise magical humanoid with gold cuffs and a tapering swirl of vapor instead of feet",
+        "PHOENIX, recognizable orange-gold fire bird with broad wings and a long flaming tail"
+      ],
+      "prompt": "Asset type: production transparent animation sprite atlas for a playable high-detail pixel-art Archon remake.\nUse the supplied image ONLY as style reference for the pixel-art characters, palette and finish. REPLACE its entire interface/composition with the sprite sheet specified here. Do not include any part of the board, portraits, letters or UI.\nA single SQUARE RGBA image, preferably 2048 by 2048 pixels, divided mathematically into EXACTLY 8 EQUAL COLUMNS and EXACTLY 8 EQUAL ROWS. Total exactly 64 sprites. The grid cells are implicit; no visible lines, frames, labels, text or numbering. All background pixels truly transparent, no checkerboard.\nEach of FOUR distinct characters receives exactly TWO consecutive complete rows =16 animation cells. Character 1 occupies rows1-2, character2 rows3-4, character3 rows5-6, character4 rows7-8. Each row must contain exactly eight separate full-body sprites. No sprite may cross a cell boundary.\nWithin each pair of rows, read frames left to right, then down, from 0 through15:\n0,1,2,3: four consecutive walking poses FACING RIGHT, feet/limbs alternate in a usable walk cycle.\n4,5,6: three walking poses facing DOWN towards the viewer.\n7,8,9: three walking poses facing UP away from the viewer.\n10: attack towards UP, 11: recovery towards UP.\n12: attack towards RIGHT, 13: recovery towards RIGHT.\n14: attack towards DOWN.\n15: resting pose facing RIGHT.\nUse a consistent orthographic three-quarter-overhead RPG camera and same body scale across the entire atlas. Characters must be recognizable full-body game sprites rather than portraits. Same costume, face, weapons, proportions, palette and lighting in every frame of a character. Detailed but crisp intentional pixel clusters, not vector shapes, not smooth painted illustration, not photorealistic, no motion blur.\nFor each cell place the character centred horizontally, with its soles/base on a consistent anchor near the bottom, and leave at least 12 percent empty margin on every side. At a 256x256 cell, all nontransparent content must lie within x=30..226,y=20..232; centre x128, foot/base y232. No cast shadow extending into neighbouring cells. Keep oversized wings/weapons fully inside the cell. Each sprite should read as a coherent 64x64 pixel-art drawing enlarged with hard nearest-neighbor pixel edges. No decorative particles beyond its own cell.\nFour characters in exact top-to-bottom pair-of-rows order:\n1. Rows 1-2: white UNICORN with golden horn and silver mane, clearly a four-legged horse.\n2. Rows 3-4: LIGHT GOLEM made of ivory stone blocks and gold runic seams, bulky nonhuman stone giant.\n3. Rows 5-6: LIGHT DJINNI, pale turquoise magical humanoid with gold cuffs and a tapering swirl of vapor instead of feet.\n4. Rows 7-8: PHOENIX, recognizable orange-gold fire bird with broad wings and a long flaming tail."
+    },
+    {
+      "name": "dark-humanoids",
+      "ids": [
+        9,
+        11,
+        14,
+        15
+      ],
+      "subjects": [
+        "DARK SORCERESS in purple and obsidian robes, dark hair, a violet glowing staff",
+        "TROLL, a stocky grey-purple huge muscular nonhuman brute with a stone club",
+        "BANSHEE, a floating translucent lavender ghost woman in ragged spectral robes, clearly ghostly",
+        "GOBLIN, a small green pointed-eared fighter in worn dark leather with a short sword and buckler"
+      ],
+      "prompt": "Asset type: production transparent animation sprite atlas for a playable high-detail pixel-art Archon remake.\nUse the supplied image ONLY as style reference for the pixel-art characters, palette and finish. REPLACE its entire interface/composition with the sprite sheet specified here. Do not include any part of the board, portraits, letters or UI.\nA single SQUARE RGBA image, preferably 2048 by 2048 pixels, divided mathematically into EXACTLY 8 EQUAL COLUMNS and EXACTLY 8 EQUAL ROWS. Total exactly 64 sprites. The grid cells are implicit; no visible lines, frames, labels, text or numbering. All background pixels truly transparent, no checkerboard.\nEach of FOUR distinct characters receives exactly TWO consecutive complete rows =16 animation cells. Character 1 occupies rows1-2, character2 rows3-4, character3 rows5-6, character4 rows7-8. Each row must contain exactly eight separate full-body sprites. No sprite may cross a cell boundary.\nWithin each pair of rows, read frames left to right, then down, from 0 through15:\n0,1,2,3: four consecutive walking poses FACING RIGHT, feet/limbs alternate in a usable walk cycle.\n4,5,6: three walking poses facing DOWN towards the viewer.\n7,8,9: three walking poses facing UP away from the viewer.\n10: attack towards UP, 11: recovery towards UP.\n12: attack towards RIGHT, 13: recovery towards RIGHT.\n14: attack towards DOWN.\n15: resting pose facing RIGHT.\nUse a consistent orthographic three-quarter-overhead RPG camera and same body scale across the entire atlas. Characters must be recognizable full-body game sprites rather than portraits. Same costume, face, weapons, proportions, palette and lighting in every frame of a character. Detailed but crisp intentional pixel clusters, not vector shapes, not smooth painted illustration, not photorealistic, no motion blur.\nFor each cell place the character centred horizontally, with its soles/base on a consistent anchor near the bottom, and leave at least 12 percent empty margin on every side. At a 256x256 cell, all nontransparent content must lie within x=30..226,y=20..232; centre x128, foot/base y232. No cast shadow extending into neighbouring cells. Keep oversized wings/weapons fully inside the cell. Each sprite should read as a coherent 64x64 pixel-art drawing enlarged with hard nearest-neighbor pixel edges. No decorative particles beyond its own cell.\nFour characters in exact top-to-bottom pair-of-rows order:\n1. Rows 1-2: DARK SORCERESS in purple and obsidian robes, dark hair, a violet glowing staff.\n2. Rows 3-4: TROLL, a stocky grey-purple huge muscular nonhuman brute with a stone club.\n3. Rows 5-6: BANSHEE, a floating translucent lavender ghost woman in ragged spectral robes, clearly ghostly.\n4. Rows 7-8: GOBLIN, a small green pointed-eared fighter in worn dark leather with a short sword and buckler."
+    },
+    {
+      "name": "dark-creatures",
+      "ids": [
+        8,
+        10,
+        12,
+        13
+      ],
+      "subjects": [
+        "BASILISK, a long low four-legged green reptile with a crested head, yellow eyes and a coiling tail",
+        "MANTICORE, winged lion creature with leonine head, dark mane, bat wings and scorpion tail",
+        "SHAPESHIFTER, a distinct amorphous purple shadow humanoid with luminous eyes, flowing edges and magical wisps",
+        "DRAGON, purple-scaled quadruped with batlike wings, horns, long neck and tail, not a bipedal human"
+      ],
+      "prompt": "Asset type: production transparent animation sprite atlas for a playable high-detail pixel-art Archon remake.\nUse the supplied image ONLY as style reference for the pixel-art characters, palette and finish. REPLACE its entire interface/composition with the sprite sheet specified here. Do not include any part of the board, portraits, letters or UI.\nA single SQUARE RGBA image, preferably 2048 by 2048 pixels, divided mathematically into EXACTLY 8 EQUAL COLUMNS and EXACTLY 8 EQUAL ROWS. Total exactly 64 sprites. The grid cells are implicit; no visible lines, frames, labels, text or numbering. All background pixels truly transparent, no checkerboard.\nEach of FOUR distinct characters receives exactly TWO consecutive complete rows =16 animation cells. Character 1 occupies rows1-2, character2 rows3-4, character3 rows5-6, character4 rows7-8. Each row must contain exactly eight separate full-body sprites. No sprite may cross a cell boundary.\nWithin each pair of rows, read frames left to right, then down, from 0 through15:\n0,1,2,3: four consecutive walking poses FACING RIGHT, feet/limbs alternate in a usable walk cycle.\n4,5,6: three walking poses facing DOWN towards the viewer.\n7,8,9: three walking poses facing UP away from the viewer.\n10: attack towards UP, 11: recovery towards UP.\n12: attack towards RIGHT, 13: recovery towards RIGHT.\n14: attack towards DOWN.\n15: resting pose facing RIGHT.\nUse a consistent orthographic three-quarter-overhead RPG camera and same body scale across the entire atlas. Characters must be recognizable full-body game sprites rather than portraits. Same costume, face, weapons, proportions, palette and lighting in every frame of a character. Detailed but crisp intentional pixel clusters, not vector shapes, not smooth painted illustration, not photorealistic, no motion blur.\nFor each cell place the character centred horizontally, with its soles/base on a consistent anchor near the bottom, and leave at least 12 percent empty margin on every side. At a 256x256 cell, all nontransparent content must lie within x=30..226,y=20..232; centre x128, foot/base y232. No cast shadow extending into neighbouring cells. Keep oversized wings/weapons fully inside the cell. Each sprite should read as a coherent 64x64 pixel-art drawing enlarged with hard nearest-neighbor pixel edges. No decorative particles beyond its own cell.\nFour characters in exact top-to-bottom pair-of-rows order:\n1. Rows 1-2: BASILISK, a long low four-legged green reptile with a crested head, yellow eyes and a coiling tail.\n2. Rows 3-4: MANTICORE, winged lion creature with leonine head, dark mane, bat wings and scorpion tail.\n3. Rows 5-6: SHAPESHIFTER, a distinct amorphous purple shadow humanoid with luminous eyes, flowing edges and magical wisps.\n4. Rows 7-8: DRAGON, purple-scaled quadruped with batlike wings, horns, long neck and tail, not a bipedal human."
+    },
+    {
+      "name": "elementals",
+      "ids": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "subjects": [
+        "AIR ELEMENTAL, pale silver-blue sentient whirlwind with two readable arm shapes and a tapering spinning base",
+        "FIRE ELEMENTAL, orange-gold flame humanoid with bright ember core and flickering flame limbs",
+        "EARTH ELEMENTAL, heavy dark stone and moss humanoid with blocky rock fists",
+        "WATER ELEMENTAL, blue fluid humanoid with wave-shaped shoulders, watery arms and a pooling base"
+      ],
+      "prompt": "Asset type: production transparent animation sprite atlas for a playable high-detail pixel-art Archon remake.\nUse the supplied image ONLY as style reference for the pixel-art characters, palette and finish. REPLACE its entire interface/composition with the sprite sheet specified here. Do not include any part of the board, portraits, letters or UI.\nA single SQUARE RGBA image, preferably 2048 by 2048 pixels, divided mathematically into EXACTLY 8 EQUAL COLUMNS and EXACTLY 8 EQUAL ROWS. Total exactly 64 sprites. The grid cells are implicit; no visible lines, frames, labels, text or numbering. All background pixels truly transparent, no checkerboard.\nEach of FOUR distinct characters receives exactly TWO consecutive complete rows =16 animation cells. Character 1 occupies rows1-2, character2 rows3-4, character3 rows5-6, character4 rows7-8. Each row must contain exactly eight separate full-body sprites. No sprite may cross a cell boundary.\nWithin each pair of rows, read frames left to right, then down, from 0 through15:\n0,1,2,3: four consecutive walking poses FACING RIGHT, feet/limbs alternate in a usable walk cycle.\n4,5,6: three walking poses facing DOWN towards the viewer.\n7,8,9: three walking poses facing UP away from the viewer.\n10: attack towards UP, 11: recovery towards UP.\n12: attack towards RIGHT, 13: recovery towards RIGHT.\n14: attack towards DOWN.\n15: resting pose facing RIGHT.\nUse a consistent orthographic three-quarter-overhead RPG camera and same body scale across the entire atlas. Characters must be recognizable full-body game sprites rather than portraits. Same costume, face, weapons, proportions, palette and lighting in every frame of a character. Detailed but crisp intentional pixel clusters, not vector shapes, not smooth painted illustration, not photorealistic, no motion blur.\nFor each cell place the character centred horizontally, with its soles/base on a consistent anchor near the bottom, and leave at least 12 percent empty margin on every side. At a 256x256 cell, all nontransparent content must lie within x=30..226,y=20..232; centre x128, foot/base y232. No cast shadow extending into neighbouring cells. Keep oversized wings/weapons fully inside the cell. Each sprite should read as a coherent 64x64 pixel-art drawing enlarged with hard nearest-neighbor pixel edges. No decorative particles beyond its own cell.\nFour characters in exact top-to-bottom pair-of-rows order:\n1. Rows 1-2: AIR ELEMENTAL, pale silver-blue sentient whirlwind with two readable arm shapes and a tapering spinning base.\n2. Rows 3-4: FIRE ELEMENTAL, orange-gold flame humanoid with bright ember core and flickering flame limbs.\n3. Rows 5-6: EARTH ELEMENTAL, heavy dark stone and moss humanoid with blocky rock fists.\n4. Rows 7-8: WATER ELEMENTAL, blue fluid humanoid with wave-shaped shoulders, watery arms and a pooling base."
+    }
+  ]
+}
