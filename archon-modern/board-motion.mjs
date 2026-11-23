@@ -19,13 +19,13 @@ export function boardRoute(game,unit,x,y,forced=false){
 }
 
 export class BoardMotion{
- constructor(game,{onFinish=()=>{},reducedMotion=false}={}){
-  this.game=game;this.onFinish=onFinish;this.reducedMotion=reducedMotion;this.active=null;this.originalMove=game.move;
+ constructor(game,{onFinish=()=>{}}={}){
+  this.game=game;this.onFinish=onFinish;this.active=null;this.originalMove=game.move;
   const self=this;
   this.wrappedMove=game.move=function(unit,x,y,forced=false){
    if(self.busy)return false;
    const route=boardRoute(game,unit,x,y,forced);
-   if(!route||self.reducedMotion)return self.originalMove.call(game,unit,x,y,forced);
+   if(!route)return self.originalMove.call(game,unit,x,y,forced);
    const distance=route.mode==='ground'?route.points.length-1:Math.hypot(x-unit.x,y-unit.y);
    self.active={unit:{...unit},route,elapsed:0,duration:route.mode==='teleport'?340:Math.max(210,Math.min(780,distance*185)),commit:()=>self.originalMove.call(game,unit,x,y,forced)};
    return true;

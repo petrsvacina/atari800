@@ -41,7 +41,6 @@ let routes=0;
 }
 {
  const game=make(),flyer=game.at(0,5),motion=new BoardMotion(game);assert.equal(game.spec(flyer).mode,'fly');assert(game.move(flyer,3,4));motion.tick(200);assert(motion.visual.lift>0);assert(motion.visual.x>0&&motion.visual.x<3);motion.dispose();assert.equal(flyer.x,0);assert.equal(game.turnNumber,1);
- const reduced=new BoardMotion(game,{reducedMotion:true});assert(game.move(game.at(1,4),3,4));assert(!reduced.busy);assert.equal(game.at(3,4).type,7);
 }
 {
  const game=make(),motion=new BoardMotion(game);assert(game.move(game.at(1,4),5,6,true));assert.equal(motion.active.route.mode,'teleport');motion.tick(340);assert.equal(game.at(5,6).type,7);
@@ -54,4 +53,4 @@ assert.equal(ARENA_VIEW.y,32);assert.equal(ARENA_VIEW.y+ARENA_VIEW.height,224);
 for(const rect of [{width:2880,height:1500},{width:1920,height:900},{width:390,height:600},{width:600,height:260}])for(const dpr of [1,2,3]){
  const size=arenaCanvasSize(rect,dpr);assert(Math.max(size.width,size.height)<=2560);assert(Math.abs(size.width/size.height-rect.width/rect.height)<.01,'Battle canvas must occupy the complete available aspect ratio');
 }
-console.log(`PASS ${routes} native legal routes, ground corners/blockers, deferred single commits and arena challenges, flight/teleport, no queued moves, reduced motion and disposal; vertical energy bounds and full viewport projection.`);
+console.log(`PASS ${routes} native legal routes, ground corners/blockers, deferred single commits and arena challenges, flight/teleport, no queued moves and disposal; vertical energy bounds and full viewport projection.`);

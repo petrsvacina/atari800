@@ -30,7 +30,7 @@ AI v lehčích volbách vidí historickou polohu, nabití a stav soupeřovy zbra
 
 ## Ovládání
 
-Přesun figury na desce se krátce animuje: pozemní figury projdou skutečnou legální cestu po sousedních polích, létající přeletí přímo a mágové či teleportace zmizí a objeví se v cíli. Nativní tah a případný přechod do arény se provedou až po dokončení animace; během ní stojí herní aktualizace a nelze ukládat další příkazy do fronty. Pauza zastaví i chůzi. Systémové `prefers-reduced-motion` přesun přeskočí. Tato prezentace je v `board-motion.mjs`; původní pravidla a runtime se nemění.
+Přesun figury na desce se krátce animuje: pozemní figury projdou skutečnou legální cestu po sousedních polích, létající přeletí přímo a mágové či teleportace zmizí a objeví se v cíli. Nativní tah a případný přechod do arény se provedou až po dokončení animace; během ní stojí herní aktualizace a nelze ukládat další příkazy do fronty. Pauza zastaví i chůzi. Animace hry jsou na výslovné přání uživatele nezávislé na systémovém `prefers-reduced-motion`: desktop se zapnutým Omezením pohybu zachovává plnou chůzi, let i teleportaci včetně doprovodných efektů. Tato prezentace je v `board-motion.mjs`; původní pravidla a runtime se nemění.
 
 Aréna vykresluje původní aktivní pole `320 × 192` (nativní y = 32…223) přes celou dostupnou plochu, s živými svislými ukazateli energie v levém a pravém původním rámu. Horní vodorovné životy a rezervované okraje obrazovky byly odstraněny. Canvas sleduje skutečný poměr stran okna; mění se pouze projekce, nikoli souřadnice nebo kolize bojovníků. Návrat k desce obnoví čtvercové zobrazení.
 

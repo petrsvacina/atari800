@@ -141,13 +141,13 @@ function boardRoute(game,unit,x,y,forced=false){
 }
 
 class BoardMotion{
- constructor(game,{onFinish=()=>{},reducedMotion=false}={}){
-  this.game=game;this.onFinish=onFinish;this.reducedMotion=reducedMotion;this.active=null;this.originalMove=game.move;
+ constructor(game,{onFinish=()=>{}}={}){
+  this.game=game;this.onFinish=onFinish;this.active=null;this.originalMove=game.move;
   const self=this;
   this.wrappedMove=game.move=function(unit,x,y,forced=false){
    if(self.busy)return false;
    const route=boardRoute(game,unit,x,y,forced);
-   if(!route||self.reducedMotion)return self.originalMove.call(game,unit,x,y,forced);
+   if(!route)return self.originalMove.call(game,unit,x,y,forced);
    const distance=route.mode==='ground'?route.points.length-1:Math.hypot(x-unit.x,y-unit.y);
    self.active={unit:{...unit},route,elapsed:0,duration:route.mode==='teleport'?340:Math.max(210,Math.min(780,distance*185)),commit:()=>self.originalMove.call(game,unit,x,y,forced)};
    return true;
@@ -555,7 +555,7 @@ function flush(){if(game)for(const event of game.drainEvents())audio.event(event
 function start(){
  if(!renderer)return;boardMotion?.dispose();boardRelease=false;clearInput();audio.unlock();audio.preview=false;
  game=new ModernGame({difficulty:$('difficulty').value,mode:$('mode').value==='two'?'two':'solo',humanSide:$('mode').value==='dark'?'dark':'light',firstSide:$('first-side').value});
- boardMotion=new BoardMotion(game,{reducedMotion:!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,onFinish:()=>{clearInput();boardRelease=true;accumulator=0;stamp='';}});
+ boardMotion=new BoardMotion(game,{onFinish:()=>{clearInput();boardRelease=true;accumulator=0;stamp='';}});
  paused=false;accumulator=0;panel.classList.add('is-playing');syncAudio();flush();updateUI();canvas.focus({preventScroll:true});
 }
 function menu(){boardMotion?.dispose();boardMotion=null;boardRelease=false;clearInput();game=null;paused=false;accumulator=0;panel.classList.remove('is-playing');syncAudio();stamp='';updateUI();}

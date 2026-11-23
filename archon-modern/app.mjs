@@ -64,7 +64,7 @@ function flush(){if(game)for(const event of game.drainEvents())audio.event(event
 function start(){
  if(!renderer)return;boardMotion?.dispose();boardRelease=false;clearInput();audio.unlock();audio.preview=false;
  game=new ModernGame({difficulty:$('difficulty').value,mode:$('mode').value==='two'?'two':'solo',humanSide:$('mode').value==='dark'?'dark':'light',firstSide:$('first-side').value});
- boardMotion=new BoardMotion(game,{reducedMotion:!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,onFinish:()=>{clearInput();boardRelease=true;accumulator=0;stamp='';}});
+ boardMotion=new BoardMotion(game,{onFinish:()=>{clearInput();boardRelease=true;accumulator=0;stamp='';}});
  paused=false;accumulator=0;panel.classList.add('is-playing');syncAudio();flush();updateUI();canvas.focus({preventScroll:true});
 }
 function menu(){boardMotion?.dispose();boardMotion=null;boardRelease=false;clearInput();game=null;paused=false;accumulator=0;panel.classList.remove('is-playing');syncAudio();stamp='';updateUI();}

@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dir=path.join(root,'archon-modern');
 const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
-async function host(language){
+async function host(language,reducedMotion=false){
  const stats={draws:0,weapon:0,errors:[],audio:[],music:[]};
  class Classes{constructor(){this.values=new Set();}add(...names){names.forEach(n=>this.values.add(n));}remove(...names){names.forEach(n=>this.values.delete(n));}contains(n){return this.values.has(n);}toggle(n,force){const value=force??!this.contains(n);value?this.add(n):this.remove(n);return value;}}
  const context=new Proxy({measureText:text=>({width:String(text).length*10})},{get(target,key){if(key in target)return target[key];return(...args)=>{if(key==='drawImage'){assert(args[0],'Missing artwork');assert(args.slice(1).every(Number.isFinite),'Invalid draw geometry');stats.draws++;}if(key==='fillText')assert.notEqual(args[0],undefined,'Undefined label');};},set(target,key,value){target[key]=value;return true;}});
@@ -32,6 +32,7 @@ async function host(language){
  class MusicAudio{constructor(src){this.src=src;this.paused=true;this.playCount=0;this.volume=1;stats.music.push(this);}play(){this.paused=false;this.playCount++;return Promise.resolve();}pause(){this.paused=true;this.onpause?.();}}
  class Audio{constructor(options){this.assets=options.assets;this.preview=false;stats.audio.push(this);}unlock(){}sync(){}event(event){stats.weapon+=event.type==='weapon';}togglePreview(){this.preview=!this.preview;}}
  const scope=vm.createContext({document,Image,Math:math,Audio:MusicAudio,ArchonAudio:Audio,URL,URLSearchParams,location:{search:language==='en'?'?lang=en':''},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},navigator:{getGamepads:()=>[]},requestAnimationFrame:fn=>{callback=fn;},console:{log(){},error:error=>stats.errors.push(error)},setTimeout,clearTimeout,queueMicrotask});
+ scope.matchMedia=query=>({matches:query==='(prefers-reduced-motion: reduce)'&&reducedMotion});
  scope.window=scope;scope.addEventListener=(name,fn)=>document.addEventListener('window:'+name,fn);
  for(const file of ['runtime/i18n.js','runtime/assets/rules.js','runtime/assets/sprites.js','runtime/assets/mechanics.js','runtime/assets/audio.js','runtime/arena.js','runtime/board-ai.js','runtime/engine.js','assets/art.js'])vm.runInContext(fs.readFileSync(path.join(dir,file),'utf8'),scope,{filename:file});
  await vm.runInContext(fs.readFileSync(path.join(dir,'game.js'),'utf8'),scope,{filename:'game.js'});
@@ -47,7 +48,7 @@ async function host(language){
  nodes.get('mode').value='two';nodes.get('start').fire('click');advance();
  const game=scope.archonModernDebug.game;assert.equal(game.mode,'two');assert.equal(game.liveUnits.length,36);assert.equal(nodes.get('overlay').hidden,true);
  for(const [x,y,toX,toY]of [[1,4,3,4],[7,4,5,4],[3,4,5,4]]){
-  click(x,y);click(toX,toY);assert(scope.archonModernDebug.boardMotion.busy);const moving=game.at(x,y),tick=game.totalTicks;advance(5);assert.equal(game.totalTicks,tick,'Native simulation waits for board movement');assert.equal(game.at(x,y),moving);assert(nodes.get('cancel').disabled);assert(nodes.get('spell-list').children.every(b=>b.disabled));
+  click(x,y);click(toX,toY);assert(scope.archonModernDebug.boardMotion.busy);const moving=game.at(x,y),tick=game.totalTicks;advance(5);assert.equal(game.totalTicks,tick,'Native simulation waits for board movement');assert.equal(game.at(x,y),moving);assert(scope.archonModernDebug.boardMotion.visual.x>x&&scope.archonModernDebug.boardMotion.visual.x<toX||x>toX&&scope.archonModernDebug.boardMotion.visual.x<x&&scope.archonModernDebug.boardMotion.visual.x>toX,'Walking must remain visible regardless of the system motion preference');assert(scope.archonModernDebug.boardMotion.visual.lift>0,'Keep the full walking effect with Reduce Motion enabled too');assert(nodes.get('cancel').disabled);assert(nodes.get('spell-list').children.every(b=>b.disabled));
   click(0,0);assert.equal(game.cursor.x,toX,'Pointer actions cannot queue another move');key('Space');key('Space',false);
   if(x===1){const position=scope.archonModernDebug.boardMotion.visual.x;key('KeyP');advance(20);assert.equal(scope.archonModernDebug.boardMotion.visual.x,position,'Pause freezes walking too');nodes.get('start').fire('click');}
   advance(25);assert(!scope.archonModernDebug.boardMotion.busy);
@@ -87,6 +88,6 @@ async function host(language){
  click(0,4);advance();assert.equal(buttons[5].classList.contains('used'),true);assert.equal(buttons[2].classList.contains('used'),false);key('KeyF');advance();assert(!panel.classList.contains('is-fullscreen'));
  nodes.get('menu').fire('click');nodes.get('mode').value='dark';nodes.get('start').fire('click');advance(180);assert.equal(scope.archonModernDebug.game.humanSide,'dark');assert.equal(scope.archonModernDebug.game.difficulty,'easy');assert(scope.archonModernDebug.game.turnNumber>=2||scope.archonModernDebug.game.arena,'Native AI must make the first Light move or summon an arena opponent');
  assert(stats.draws>500);assert.deepEqual(stats.errors,[]);assert.equal(nodes.get('language').textContent,language==='en'?'CZ':'EN');
- console.log(`PASS ${language}: native frontend/combat/walking/fullscreen, mage spells and complete Revive, live fullscreen cycle + one selected Light/Dark portrait/stats, exact panel restoration, empty selection, pause/combat guards, narrow/wide two-sided layouts, solo AI, guides and music.`);
+ console.log(`PASS ${language}, reduced motion ${reducedMotion}: native frontend/combat/walking/fullscreen, mage spells and complete Revive, live fullscreen cycle + one selected Light/Dark portrait/stats, exact panel restoration, empty selection, pause/combat guards, narrow/wide two-sided layouts, solo AI, guides and music.`);
 }
-await host('cs');await host('en');
+for(const language of ['cs','en'])for(const reducedMotion of [false,true])await host(language,reducedMotion);
