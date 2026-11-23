@@ -18,6 +18,7 @@ DOMAIN = 'archon.gmork.cz'
 CONF = Path('/etc/apache2/sites-available/004-archon.gmork.cz.conf')
 ENABLED = Path('/etc/apache2/sites-enabled/004-archon.gmork.cz.conf')
 HOOK = Path('/etc/letsencrypt/renewal-hooks/deploy/60-archon-apache-reload')
+RENEW_COMMAND = '/usr/sbin/apache2ctl configtest && /bin/systemctl reload apache2'
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 def run(*args):
@@ -71,6 +72,23 @@ def configuration(tls=False):
     Include /etc/letsencrypt/options-ssl-apache.conf
 </VirtualHost>
 '''
+
+def isolate_renewal(backup):
+    # The server-wide Certbot default also restarts mail. Override that inherited
+    # default only for this new web certificate; retain every other certificate.
+    renewal = Path('/etc/letsencrypt/renewal/archon.gmork.cz.conf')
+    original = renewal.read_text()
+    updated, count = re.subn(r'(?m)^renew_hook\s*=.*$', 'renew_hook = ' + RENEW_COMMAND, original)
+    assert count == 1, 'Expected the inherited per-certificate renewal hook'
+    saved = backup / 'archon-renewal-before-isolation.conf'
+    if not saved.exists():
+        atomic(saved, original, 0o600)
+    atomic(renewal, updated, 0o600)
+    # Retire the redundant hook from the first installation, if present.
+    if HOOK.exists():
+        assert 'RENEWED_LINEAGE' in HOOK.read_text() and DOMAIN in HOOK.read_text()
+        os.replace(HOOK, backup / HOOK.name)
+    return {'renewalHook': RENEW_COMMAND, 'renewalConfig': str(renewal)}
 
 def validate_bundle(folder):
     manifest = json.loads((folder / 'manifest.json').read_text())
@@ -163,14 +181,7 @@ def finalize(folder):
         run('apache2ctl', 'configtest')
         run('systemctl', 'reload', 'apache2')
         raise
-    assert not HOOK.exists()
-    atomic(HOOK, '''#!/bin/sh
-set -eu
-if [ "${RENEWED_LINEAGE:-}" = /etc/letsencrypt/live/archon.gmork.cz ]; then
-    /usr/sbin/apache2ctl configtest
-    /bin/systemctl reload apache2
-fi
-''', 0o755)
+    state.update(isolate_renewal(backup))
     assert existing_files() == state['arcadeBefore'], 'Existing arcade changed'
     assert sha(Path('/etc/letsencrypt/live/gmork.cz/cert.pem').read_bytes()) == state['existingCertificateSha256']
     state.update(phase='https-ready', arcadeAfter=existing_files(),

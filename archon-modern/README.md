@@ -72,3 +72,7 @@ Všechny nové bitmapy byly vytvořeny vestavěným ImageGen v režimu generová
 Přesné prompty, reference, provenance, výtvarné limity a kontrolní listy jsou v `../research/archon-modern/unit-assets-prompts.json`, `../research/archon-modern/unit-assets-report.json`, `../research/archon-modern/scenery-prompts.md` a `../research/archon-modern/scenery-assets.json`. Reprodukce extraktoru postav používá `/opt/homebrew/bin/python3.11` s Pillow; pro běžný build je dostatečný systémový Python bez Pillow.
 
 Balení a první nasazení samostatného webu popisuje `../research/archon-modern/DEPLOYMENT.md`; skutečná nasazení zaznamenávají release JSON v témže adresáři. Klasický Archon zůstává na https://atari800.gmork.cz/hry/archon/.
+
+## Veřejné nasazení
+
+Dne 23. 11. 2026 byla tato edice nasazena samostatně na https://archon.gmork.cz/ (anglicky `?lang=en`), release `20261123T202600Z`, zdrojový commit `0c91d6315a11c15d01afd9cfa8000ec852485d30`. Veřejně ověřeno všech 61 souborů proti SHA-256 manifestu, platné HTTPS, přesměrování HTTP, MIME a Range obou MP3. V Brave ověřen anglický start hry, skutečný stav přehrávání a zastavení hudby, české připravené menu i grafika desky a portrétů. Certbot dry-run obnovy nového certifikátu prošel; jeho obnovovací hook reloaduje pouze Apache. Uživatelský samostatný A záznam byl ověřen přímo na DNS OVH. Původní veřejný portál zůstal bajtově totožný; klasická hra a původní certifikát se neměnily. Podrobnosti a limity kontroly jsou v release JSON.
