@@ -1,6 +1,30 @@
 # Nasazení portálu
 
-## Aktuální veřejné vydání — Mission Shark
+## Aktuální veřejné vydání — panely klasického Archonu
+
+- Vydání `20261127T160736Z`, zdrojový commit
+  `f6a6f367f7dd80755181015337edc2191d8aa843` na `origin/main`.
+- <https://atari800.gmork.cz/hry/archon/> má při hře vlevo uvnitř plochy
+  původní kouzla s pokynem a zrušením, vpravo kartu aktuální figury.
+  Funguje i nativní fullscreen. Na úzkém mobilu se použijí původní panely.
+  Při pauze a souboji panely ustoupí; větší obsah malých panelů lze posouvat.
+- Změnily se pouze herní HTML, CSS a `game.js`; přidán `board-panels.js`.
+  **260 dalších veřejných souborů je bytově shodných.** Herní jádro,
+  pravidla, AI, raster, časování, zvuk i moderní edice se nemění.
+- Ověřená záloha všech dosavadních souborů:
+  `/root/atari800-backups/20261127T160736Z/site-before.tar.gz`.
+  Inventáře a kontrolní součty jsou v
+  `research/archon/release-20261127T160736Z.json`.
+- Serverové HTTPS ověřilo 264 souborů, 17 herních/katalogových cest,
+  anglickou hru, verzované prostředky a 15 Range požadavků.
+- Prošlo 27 herních kontrol, 12 kontrol sestavení portálu a integrační
+  test skutečného klasického frontendu v CZ/EN: sedm kouzel, dokončení
+  Oživení, dostupnost obou stran, karta, geometrie, pauza, mobil a aréna.
+  Edge ručně ověřil start, oba panely, nativní fullscreen, Teleportaci,
+  přepnutí na kartu Čaroděje, zrušení a návrat do okna přes F.
+  Nové ruční vyzkoušení Safari a fyzického mobilu součástí kontroly nebylo.
+
+## Předchozí veřejné vydání — Mission Shark
 
 - Vydání `20261122T133235Z`, zdrojový commit
   `dc23ba2bc3d30f7651cde7362759a398b94f6b7b` na `origin/main`.
