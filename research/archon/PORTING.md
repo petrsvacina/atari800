@@ -14,6 +14,12 @@ Oprava z 27. 10. nahrazuje vlastní AI a soubojové heuristiky nativním překla
 
 Uživatel zvolil **NTSC**. Frekvence kroku je `1789790 / (114 × 262)`, přibližně **59,9233 Hz**. Nabíjení, pohyb a zvukové exporty používají tento základ. Prohlížeč nespouští 6502, Atari OS ani původní program; hra funguje také přes `file://` bez sítě.
 
+## Panely vedle desky
+
+Prezentační `board-panels.js` přesouvá stejné ovládání sedmi kouzel, stavový pokyn, zrušení výběru a kartu jediné aktuální figury dovnitř herní plochy. Kouzla jsou vlevo, figura vpravo; panely fungují také v nativním fullscreenu. Šířka vychází ze skutečné projekce původní desky a panely nezakrývají její pole ani nemění Canvas 640 × 480 či původní kresbu 320 × 240. Dlouhý obsah menších panelů lze posouvat. Při pauze, souboji, návratu do nabídky nebo nedostatku místa se stejné prvky vracejí na původní pozice. Úzký mobil a jeho joystick zachovávají původní rozložení.
+
+`deno run --allow-read tools/test-archon-host.mjs` spouští skutečný frontend s původním jádrem v CZ/EN. Ověřuje patnáct vhodných rozložení v každém jazyce, nativní hodnoty figur, stejné knoflíky kouzel a jejich dostupnost, dokončené Oživení, přepnutí fullscreenu, zachování cílového výběru, pauzu, úzký mobil, zamezení dvojímu použití mezerníku a přechody arény. Edge ručně ověřil start, oba panely v okně i nativním fullscreenu, Teleportaci s pokynem a kartou Čaroděje, zrušení a návrat přes F. Safari a fyzické dotykové zařízení nebyly nově ručně testovány. Pravidla, AI, raster, kolize, časování a zvuková data se touto úpravou nemění.
+
 ## Přenesené chování
 
 Deska používá původní pole 16 × 16, všech 36 počátečních figur, terén a multiplexovanou bitmapu pěti magických bodů. Volba začínající strany odpovídá inicializaci XEX: Světlo začíná na jasu 6 směrem ke tmě, Stín na jasu 8 směrem ke světlu. Léčení, propouštění vězňů a změna jasu nastávají po tahu druhého hráče. Změna času na krajním jasu ponechá přeskočení protějšího vrcholu až na tuto aktualizaci.

@@ -37,6 +37,17 @@ class PortalTests(unittest.TestCase):
     def setUpClass(cls):
         cls.games = portal.load_games()
 
+    def test_classic_archon_delivers_live_board_panels_inside_the_screen(self):
+        root = portal.ROOT / "dist" / "hry" / "archon"
+        page = Page((root / "index.html").read_text())
+        scripts = [attrs.get("src", "") for tag, attrs in page.elements if tag == "script"]
+        self.assertIn("board-panels.js?v=20261127-panels1", scripts)
+        self.assertLess(scripts.index("board-panels.js?v=20261127-panels1"), scripts.index("game.js?v=20261127-panels1"))
+        self.assertEqual((root / "board-panels.js").read_bytes(), (portal.ROOT / "archon/board-panels.js").read_bytes())
+        ids = [attrs.get("id") for tag, attrs in page.elements]
+        for name in ("board-spells", "board-info", "unit-panel", "magic-panel", "game-controls", "game-tools"):
+            self.assertEqual(ids.count(name), 1)
+
     def test_both_locales_resolve_every_asset_and_game_link(self):
         for language, directory in (("cs", ""), ("en", "en/")):
             html = portal.render_portal(self.games, language)

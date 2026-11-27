@@ -7,6 +7,7 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
   let game=null,paused=false,muted=store.get('muted','false')==='true',last=0,accumulator=0,stamp='',armyTab='light';
   let touchFire=false,boardFire=false,boardRepeat=0,padPause=false,padFire=false;
   const preview=new E.Game({mode:'two'}),audio=new ArchonAudio({onStatus:s=>$('audio-status').textContent=I.t(s)});
+  const boardPanels=new ArchonBoardPanels.Panels(document);let fullscreenTransition=false;
   const tips={0:'Velmi rychlá střela a pohyb po zemi. Využij dlouhý dostřel.',1:'Teleportuje se na tři pole a sesílá sedm jednorázových kouzel.',2:'Šíp a tři pole po zemi. Drž si od soupeře odstup.',3:'Odolný, ale pomalý. Těžký kámen má dlouhé nabíjení.',4:'Přelétá figury a bojuje vrženým kopím.',5:'Létající bojovník s vysokou odolností a silným proudem vzduchu.',6:'Při ohnivém výbuchu stojí a je nezranitelný. Musí se přiblížit.',7:'Rychle nabíjí, ale útočí jen zblízka.',8:'Silný, velmi rychlý paprsek. Pozemní pohyb omezuje cesta.',9:'Teleportuje se na tři pole a ovládá sedm kouzel temné strany.',10:'Vržené ostny vyžadují přesné míření.',11:'Mnoho životů a těžká střela, pohyb je pomalý. Zvláštní regeneraci nemá.',12:'V aréně přebírá podobu i zbraň soupeře. Přežité rány se zahojí.',13:'Nejsilnější odolnost a ničivá střela. Dlouho se nabíjí.',14:'Působí průběžné zranění širokým křikem. Po uvolnění FIRE se může pohybovat.',15:'Útočí zblízka, dobíjí rychle. Ke střelci se musí dostat.',16:'Dočasně přivolaná bytost. Po jedné bitvě zmizí.',17:'Dočasně přivolaný oheň s rychlým útokem.',18:'Velmi odolný zemní elementál, jeho pohyb je pomalejší.',19:'Vodní elementál s odolností a silnou střelou.'};
   const spellTips={teleport:'Přesune vlastní neuvězněnou figuru kamkoli mimo magické body; může napadnout nepřítele.',heal:'Obnoví základní životy vybrané figury mimo magické body.',shiftTime:'Obrátí tok času. Na vrcholu světla či tmy přeskočí na opačný vrchol.',exchange:'Prohodí dvě neuvězněné figury mimo magické body.',summonElemental:'Náhodný elementál napadne nepřítele mimo magický bod. Po bitvě mizí.',revive:'Vrátí padlou vlastní figuru na volné pole vedle mága.',imprison:'Znehybní nepřítele do jeho příznivého vrcholu. Uvězněný se stále brání.'};
   function bitmap(rows,color){const c=document.createElement('canvas');c.width=16;c.height=rows.length;const g=c.getContext('2d');g.fillStyle=color;for(let y=0;y<rows.length;y++)for(let x=0;x<8;x++)if(rows[y]&(128>>x))g.fillRect(x*2,y,2,1);return c;}
@@ -34,7 +35,8 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
   function menu(){game=null;globalThis.archon=null;paused=false;clearInput();accumulator=0;stamp='';$('screen').classList.remove('is-playing');settings();syncAudio();updateUI();}
   function pause(value){if(!game||game.phase==='over')return;paused=value;clearInput();accumulator=0;stamp='';syncAudio();updateUI();}
   function toggleMute(){audio.unlock();muted=!muted;store.set('muted',String(muted));syncAudio();soundUI();}
-  async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen();}catch(_){$('message').textContent=I.t('Celou obrazovku tento prohlížeč nepovolil.');}}
+  async function fullscreen(){fullscreenTransition=true;clearInput();try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen();}catch(_){$('message').textContent=I.t('Celou obrazovku tento prohlížeč nepovolil.');}finally{fullscreenTransition=false;stamp='';updateUI();}}
+  document.addEventListener('fullscreenchange',()=>{clearInput();stamp='';updateUI();});
   function confirm(){if(!game||paused)return;if(game.phase==='board')game.selectCell(game.cursor.x,game.cursor.y);else if(game.phase==='arena-intro'){game.phase='arena';game.emit('fight');}stamp='';}
   $('start').addEventListener('click',()=>paused?pause(false):start());$('pause').addEventListener('click',()=>pause(!paused));$('menu').addEventListener('click',menu);$('mute').addEventListener('click',toggleMute);$('fullscreen').addEventListener('click',fullscreen);
   $('cancel').addEventListener('click',()=>{game?.cancel();stamp='';});
@@ -42,10 +44,12 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
   const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyW','KeyA','KeyS','KeyD','KeyQ']);
   document.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName))return;
+    if(event.code==='Space'&&/^(BUTTON|A|SUMMARY)$/.test(event.target.tagName))return;
     if(game&&controls.has(event.code)){event.preventDefault();keys.add(event.code);}
     if(event.repeat)return;
     if(event.code==='KeyP'){if(game){event.preventDefault();pause(!paused);}}
     else if(event.code==='Escape'){
+      if(document.fullscreenElement)return;
       if(game){event.preventDefault();if(!paused&&game.phase==='board'&&(game.selected||game.spell)){game.cancel();stamp='';}else pause(!paused);}
     }else if(event.code==='KeyM'){event.preventDefault();toggleMute();}
     else if(event.code==='KeyR'){event.preventDefault();menu();}
@@ -55,7 +59,7 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
     }
   });
   document.addEventListener('keyup',event=>keys.delete(event.code));
-  window.addEventListener('blur',()=>{clearInput();pause(true);});
+  window.addEventListener('blur',()=>{clearInput();if(!fullscreenTransition)pause(true);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();pause(true);}});
   function logicalPoint(event){const box=canvas.getBoundingClientRect(),scale=Math.min(box.width/320,box.height/240);return{x:(event.clientX-box.left-(box.width-320*scale)/2)/scale,y:(event.clientY-box.top-(box.height-240*scale)/2)/scale};}
   canvas.addEventListener('pointerdown',event=>{
@@ -98,7 +102,7 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
   const spellButtons=new Map();
   for(const[key,name]of Object.entries(E.SPELLS)){
     const button=document.createElement('button');button.type='button';button.title=I.t(spellTips[key]);button.innerHTML=I.html(`${name}<span>◇</span>`);
-    button.addEventListener('click',()=>{if(!game)return;game.beginSpell(key);stamp='';updateUI();button.blur();canvas.focus({preventScroll:true});});$('spell-list').append(button);spellButtons.set(key,button);
+    button.addEventListener('click',()=>{if(!game||paused||game.phase!=='board'||game.aiTurn)return;clearInput();game.beginSpell(key);stamp='';updateUI();button.blur();canvas.focus({preventScroll:true});});$('spell-list').append(button);spellButtons.set(key,button);
   }
   function paintIcon(context,type,side,frame=0,mirror=false,x=0,y=0,scale=1){
     const bitmap=sprites[side][type][frame]||sprites[side][type][0];context.save();context.translate(x+(mirror?16*scale:0),y);if(mirror)context.scale(-1,1);context.imageSmoothingEnabled=false;context.drawImage(bitmap,0,0,16*scale,16*scale);context.restore();
@@ -113,7 +117,8 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
   for(const b of document.querySelectorAll('[data-army]'))b.addEventListener('click',()=>{armyTab=b.dataset.army;for(const tab of document.querySelectorAll('[data-army]')){const active=tab===b;tab.classList.toggle('selected',active);tab.setAttribute('aria-pressed',String(active));}bestiary();});
   function updateUI(){
     const g=game||preview,phase=game?.phase||'menu';
-    const state=[phase,paused,audio.preview,g.turnNumber,g.selected,g.spell?.key,g.spell?.stage,g.spell?.first,g.cursor.x,g.cursor.y,g.message,g.arena?.fighters.map(a=>Math.ceil(a.hp)),g.arena?.fighters.map(a=>Math.ceil(a.cooldown/10))].join('|');if(state===stamp)return;stamp=state;
+    const docked=boardPanels.sync(!!game&&!paused&&phase==='board');
+    const state=[phase,paused,docked,audio.preview,g.turnNumber,g.selected,g.spell?.key,g.spell?.stage,g.spell?.first,g.cursor.x,g.cursor.y,g.message,g.arena?.fighters.map(a=>Math.ceil(a.hp)),g.arena?.fighters.map(a=>Math.ceil(a.cooldown/10))].join('|');if(state===stamp)return;stamp=state;
     const overlay=!game||paused||phase==='over';$('overlay').hidden=!overlay;$('pause').disabled=!game||phase==='over';$('pause').innerHTML=I.html(paused?'▶ Pokračovat <kbd>P</kbd>':'Ⅱ Pauza <kbd>P</kbd>');$('cancel').disabled=!game||paused||phase!=='board'||!game.selected&&!game.spell;
     if(!game){$('overlay-kicker').textContent=I.t('FREE FALL · ELECTRONIC ARTS');$('overlay-title').innerHTML=I.html('Na desce rozum.<br>V aréně reflexy.');$('overlay-copy').innerHTML=I.html('Ovládni pět magických bodů.<br>Nebo poraz celou soupeřovu armádu.');$('start').innerHTML=I.html('ROZEHRÁT ARCHON <span>↵</span>');}
     else if(paused){$('overlay-kicker').textContent=I.t('ČAS NA ROZMYŠLENOU');$('overlay-title').textContent=I.t('Hra je pozastavená.');$('overlay-copy').textContent=I.t('Deska i aréna počkají. Pokračuj, až budeš připravený.');$('start').innerHTML=I.html('POKRAČOVAT <span>↵</span>');}
