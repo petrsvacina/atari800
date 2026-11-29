@@ -21,6 +21,7 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
     const saved = JSON.parse(localStorage.getItem('dynakillers-options') || 'null');
     if (saved) {
       if (['bot', '2', '3'].includes(saved.mode)) $('mode').value = saved.mode;
+      if (['easy', 'normal', 'hard'].includes(saved.difficulty)) $('difficulty').value = saved.difficulty;
       if ([4, 8, 16, 32].includes(saved.rounds)) $('rounds').value = String(saved.rounds);
       selectedArena = Number.isInteger(saved.arena) ? Math.max(0, Math.min(7, saved.arena)) : 0;
       $('rotate').checked = saved.rotate !== false;
@@ -87,7 +88,8 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
       c.fillStyle = '#b69a69'; c.fillRect(i % 20 * 10 + 1, Math.floor(i / 20) * 10 + 1, 8, 8);
     }
     c.fillStyle = playerColors[0]; c.fillRect(2, 2, 6, 6);
-    c.fillStyle = playerColors[1]; c.fillRect(192, 2, 6, 6);
+    c.fillStyle = playerColors[1]; c.fillRect(192, $('mode').value === '3' ? 2 : 112, 6, 6);
+    if ($('mode').value === '3') { c.fillStyle = playerColors[2]; c.fillRect(192, 112, 6, 6); }
     $('arena-number').textContent = I.t(`0${selectedArena + 1} / 08`);
     $('arena').value = selectedArena;
     if (game.state === 'menu') draw();
@@ -175,7 +177,7 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
     scores();
   }
   function saveOptions() {
-    try { localStorage.setItem('dynakillers-options', JSON.stringify({ mode: $('mode').value, rounds: +$('rounds').value, arena: selectedArena, rotate: $('rotate').checked, muted, audioMode })); } catch (_) {}
+    try { localStorage.setItem('dynakillers-options', JSON.stringify({ mode: $('mode').value, difficulty: $('difficulty').value, rounds: +$('rounds').value, arena: selectedArena, rotate: $('rotate').checked, muted, audioMode })); } catch (_) {}
   }
   function start() {
     sound.init();
@@ -184,7 +186,7 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
     if (game.state === 'roundOver') game.nextRound();
     else {
       sound.restartGame();
-      game = new Game(assets, { players: $('mode').value === '3' ? 3 : 2, bot: $('mode').value === 'bot', arena: selectedArena, rounds: +$('rounds').value, rotate: $('rotate').checked });
+      game = new Game(assets, { players: $('mode').value === '3' ? 3 : 2, bot: $('mode').value === 'bot', difficulty: $('difficulty').value, arena: selectedArena, rounds: +$('rounds').value, rotate: $('rotate').checked });
       game.start();
       globalThis.dynakillers = game;
       saveOptions();
@@ -269,12 +271,14 @@ const I=globalThis.AtariI18n||{t:value=>value,html:value=>value,locale:'cs-CZ'};
   $('arena-next').addEventListener('click', () => { selectedArena = (selectedArena + 1) % 8; preview(); });
   function updateMode() {
     document.querySelector('.third-control').hidden = $('mode').value !== '3';
+    $('difficulty-row').hidden = $('mode').value !== 'bot';
     $('settings-note').textContent = I.t($('mode').value === 'bot' ? 'Režim proti počítači je doplněk webové verze.' : 'Lokální souboj. Všichni hráči hrají na tomto počítači.');
     if (game.state === 'menu') {
       game.options.players = $('mode').value === '3' ? 3 : 2;
       game.options.bot = $('mode').value === 'bot';
       scores();
     }
+    preview();
   }
   $('mode').addEventListener('change', updateMode);
   document.addEventListener('keydown', e => {

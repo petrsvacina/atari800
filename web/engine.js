@@ -5,10 +5,15 @@
   const DIRS = [[0, 1], [0, -1], [-1, 0], [1, 0]];
   const EFFECTS = ['Rychlé nohy', 'Rychlé nohy', 'Pomalé nohy', 'Maxi plamen',
     'Mini plamen', 'Automatické bomby', 'Zákaz bomb', 'Rychlé bomby'];
+  const CPU_LEVELS = {
+    easy: { attack: 90, hunt: 0, rock: 4 },
+    normal: { attack: 24, hunt: 14, rock: 3 },
+    hard: { attack: 8, hunt: 24, rock: 2 },
+  };
   class Game {
     constructor(assets, options = {}) {
       this.assets = assets;
-      this.options = { players: 2, bot: true, arena: 0, rotate: true, rounds: 8, ...options };
+      this.options = { players: 2, bot: true, difficulty: 'normal', arena: 0, rotate: true, rounds: 8, ...options };
       this.random = options.random || Math.random;
       this.players = [];
       this.state = 'menu';
@@ -27,7 +32,8 @@
       this.terrain = this.assets.maps[this.arena].map(c => c ? 1 : (this.random() < .5 ? 2 : 0));
       // A191-A1B7: the original clears all four corners, including in two-player mode.
       for (const i of [0, 1, 20, 18, 19, 39, 200, 220, 221, 219, 238, 239]) this.terrain[i] = 0;
-      const spawns = [[8, 8], [312, 8], [312, 184]];
+      // Original XEX: A399-A3C1 (two players), A523-A55D (three players).
+      const spawns = this.options.players === 3 ? [[8, 8], [312, 8], [312, 184]] : [[8, 8], [312, 184]];
       this.players = spawns.slice(0, this.options.players).map(([x, y], id) => ({
         id, x, y, alive: true, direction: 0, moving: false, animation: 0,
         bombs: 1, power: 3, effect: null, effectUntil: 0, deathTick: 0, botPlan: [],
@@ -87,7 +93,7 @@
       this.emit('place');
       return true;
     }
-    blastCells(bomb, terrain = this.terrain) {
+    blastCells(bomb, terrain = this.terrain, bombs = this.bombs) {
       const cells = [bomb.cell], x = bomb.cell % W, y = Math.floor(bomb.cell / W);
       for (const [dx, dy] of DIRS) for (let n = 1; n < bomb.power; n++) {
         const xx = x + dx * n, yy = y + dy * n;
@@ -95,7 +101,7 @@
         const cell = yy * W + xx;
         if (terrain[cell] === 1) break;
         cells.push(cell);
-        if (terrain[cell] === 2 || (this.bombAt(cell) && cell !== bomb.cell)) break;
+        if (terrain[cell] === 2 || bombs.some(b => b.cell === cell && cell !== bomb.cell)) break;
       }
       return cells;
     }
@@ -127,58 +133,152 @@
       if (type === 3) { p.effect = Math.floor(this.random() * 8); p.effectUntil = this.tick + 30 * FPS; }
       this.emit(type === 3 ? 'random' : 'pickup', { player: p.id, item: type });
     }
-    danger(extraBomb = null) {
-      const danger = new Map();
-      for (const f of this.flames) for (const c of f.cells) danger.set(c, 0);
-      for (const b of [...this.bombs, ...(extraBomb ? [extraBomb] : [])]) {
-        for (const c of this.blastCells(b)) danger.set(c, Math.min(danger.get(c) ?? Infinity, b.fuse));
-      }
-      return danger;
+    // Computer opponents are a web-only addition; they use ordinary movement,
+    // pickups and bombs. No changes to the human players' simulation below.
+    botSpeed(p) { return p.effect === 0 || p.effect === 1 ? 2 : p.effect === 2 ? .5 : 1; }
+    botSteer(p, cell) {
+      const dx = cell % W * TILE + 8 - p.x, dy = Math.floor(cell / W) * TILE + 8 - p.y;
+      const tolerance = this.botSpeed(p) / 2;
+      if (Math.abs(dx) <= tolerance && Math.abs(dy) <= tolerance) return {};
+      // Finish aligning the perpendicular axis before turning a corner.
+      const vertical = Math.abs(dx) <= tolerance || (Math.abs(dy) > tolerance && Math.abs(dx) > Math.abs(dy));
+      return vertical ? { up: dy < 0, down: dy > 0 } : { left: dx < 0, right: dx > 0 };
     }
-    path(start, goal, danger, allowStart = true) {
-      const queue = [start], prev = new Map([[start, null]]);
-      for (let k = 0; k < queue.length && k < 240; k++) {
-        const c = queue[k];
-        if ((c !== start || allowStart) && goal(c)) {
-          const path = [];
-          for (let p = c; p !== start; p = prev.get(p)) path.unshift(p);
-          return path;
+    botTimeline(extra = null) {
+      const hazards = new Map(), terrain = this.terrain.slice();
+      const add = (cell, from, to) => {
+        if (!hazards.has(cell)) hazards.set(cell, []);
+        hazards.get(cell).push({ from, to });
+      };
+      for (const f of this.flames) for (const cell of f.cells) add(cell, 0, f.until - this.tick);
+      const pending = [...this.bombs, ...(extra ? [extra] : [])].map(b => ({ ...b, fuse: Math.max(0, b.fuse) }));
+      while (pending.length) {
+        pending.sort((a, b) => a.fuse - b.fuse);
+        const bomb = pending[0], time = bomb.fuse;
+        const cells = this.blastCells(bomb, terrain, pending);
+        pending.shift();
+        for (const cell of cells) {
+          add(cell, Math.max(0, time - 1), time + 21);
+          if (terrain[cell] !== 1) terrain[cell] = 0;
+          const chain = pending.find(b => b.cell === cell);
+          if (chain) chain.fuse = Math.min(chain.fuse, time);
         }
-        for (const [dx, dy] of DIRS) {
-          const x = c % W + dx, y = Math.floor(c / W) + dy, n = y * W + x;
-          if (!this.inside(x, y) || prev.has(n) || this.terrain[n] === 1 || this.terrain[n] === 2 || this.bombAt(n)) continue;
-          if ((danger.get(n) ?? Infinity) < 35) continue;
-          prev.set(n, c); queue.push(n);
-        }
+      }
+      return hazards;
+    }
+    botSafe(p, hazards, time, until = time) {
+      // Use the same body/flame overlap as step(), including neighboring tiles.
+      for (const y of [p.y - 4, p.y + 4 - .001]) for (const x of [p.x - 4, p.x + 4 - .001]) {
+        const periods = hazards.get(this.cell(x, y));
+        if (periods?.some(h => h.from <= until && h.to >= time)) return false;
+      }
+      return true;
+    }
+    botSegment(p, cell, hazards, start = 0) {
+      const position = { id: p.id, x: p.x, y: p.y, effect: p.effect }, speed = this.botSpeed(p), tolerance = speed / 2;
+      const dx = cell % W * TILE + 8 - p.x, dy = Math.floor(cell / W) * TILE + 8 - p.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) <= TILE + tolerance && (Math.abs(dx) <= tolerance || Math.abs(dy) <= tolerance)) {
+        const vertical = Math.abs(dx) <= tolerance, distance = vertical ? dy : dx;
+        const steps = Math.max(0, Math.ceil((Math.abs(distance) - tolerance) / speed));
+        const end = { ...position };
+        end[vertical ? 'y' : 'x'] += Math.sign(distance) * steps * speed;
+        // Most edges are a clear corridor between adjacent centers. Check the
+        // complete occupancy interval in both cells without simulating 16 steps.
+        if (!this.blocked(end, end.x, end.y) && this.botSafe(position, hazards, start, start + steps) && this.botSafe(end, hazards, start, start + steps)) return { position: end, time: start + steps };
+      }
+      let time = start;
+      for (let n = 0; n < 80; n++) {
+        if (!this.botSafe(position, hazards, time)) return null;
+        const input = this.botSteer(position, cell);
+        if (!Object.keys(input).length) return { position, time };
+        const x = position.x + ((input.right ? 1 : 0) - (input.left ? 1 : 0)) * speed;
+        const y = position.y + ((input.down ? 1 : 0) - (input.up ? 1 : 0)) * speed;
+        if (this.blocked(position, x, y)) return null;
+        position.x = x; position.y = y; time++;
       }
       return null;
     }
-    botInput(p) {
-      const current = this.cell(p.x, p.y), danger = this.danger();
-      if (this.tick % 8 === 0 || !p.botPlan.length) {
-        if ((danger.get(current) ?? Infinity) < 100) {
-          p.botPlan = this.path(current, c => !danger.has(c), danger, false) || [];
-        } else {
-          const adjacentRock = c => DIRS.some(([dx, dy]) => this.at(c % W + dx, Math.floor(c / W) + dy) === 2);
-          const target = c => this.terrain[c] >= 3 || adjacentRock(c) || this.players.some(other => other.id !== p.id && other.alive && this.cell(other.x, other.y) === c);
-          p.botPlan = this.path(current, target, danger) || [];
-          if (!p.botPlan.length && target(current) && this.tick % 16 === 0) {
-            const bomb = { cell: current, power: p.power, fuse: 130 };
-            const projected = this.danger(bomb);
-            const escape = this.path(current, c => !projected.has(c), projected, false);
-            if (escape && escape.length < 7 && this.placeBomb(p)) p.botPlan = escape;
-          }
+    botRoutes(p, hazards, extra = null) {
+      const start = this.cell(p.x, p.y), first = this.botSegment(p, start, hazards);
+      if (!first) return [];
+      const queue = [{ cell: start, ...first, path: Object.keys(this.botSteer(p, start)).length ? [start] : [] }];
+      const visited = new Set([start]);
+      for (let i = 0; i < queue.length; i++) {
+        const node = queue[i];
+        for (const [dx, dy] of DIRS) {
+          const x = node.cell % W + dx, y = Math.floor(node.cell / W) + dy, cell = y * W + x;
+          if (!this.inside(x, y) || visited.has(cell) || [1, 2].includes(this.terrain[cell]) || this.bombAt(cell) || extra?.cell === cell) continue;
+          const next = this.botSegment(node.position, cell, hazards, node.time);
+          if (!next) continue;
+          visited.add(cell); queue.push({ cell, ...next, path: [...node.path, cell] });
         }
       }
-      let target = p.botPlan[0];
-      if (target === undefined) return {};
-      let tx = target % W * TILE + 8, ty = Math.floor(target / W) * TILE + 8;
-      if (Math.abs(p.x - tx) < 1 && Math.abs(p.y - ty) < 1) {
-        p.botPlan.shift(); target = p.botPlan[0];
-        if (target === undefined) return {};
-        tx = target % W * TILE + 8; ty = Math.floor(target / W) * TILE + 8;
+      return queue;
+    }
+    botBomb(p, cell = this.cell(p.x, p.y)) {
+      return { cell, power: p.effect === 3 ? 19 : p.effect === 4 ? 3 : p.power, fuse: p.effect === 7 ? 55 : 130 };
+    }
+    botEscape(p, bomb) {
+      const hazards = this.botTimeline(bomb);
+      const route = this.botRoutes(p, hazards, bomb).find(n => n.path.length && this.botSafe(n.position, hazards, n.time, Infinity));
+      return route?.path;
+    }
+    botInput(p) {
+      const difficulty = CPU_LEVELS[this.options.difficulty] || CPU_LEVELS.normal;
+      const hazards = this.botTimeline();
+      while (p.botPlan.length && !Object.keys(this.botSteer(p, p.botPlan[0])).length) p.botPlan.shift();
+      // A route is retained until the next tile center, instead of being cut
+      // short as soon as the sprite's center crosses a tile boundary.
+      if (p.botPlan.length) {
+        const next = this.botSegment(p, p.botPlan[0], hazards);
+        if (next && (p.botEscaping || this.botSafe(next.position, hazards, next.time, Infinity))) return this.botSteer(p, p.botPlan[0]);
+        p.botPlan = [];
       }
-      return { left: p.x > tx + .4, right: p.x < tx - .4, up: p.y > ty + .4, down: p.y < ty - .4 };
+      const routes = this.botRoutes(p, hazards);
+      if (!routes.length) return {};
+      if (!this.botSafe(p, hazards, 0, Infinity)) {
+        const escape = routes.find(n => this.botSafe(n.position, hazards, n.time, Infinity));
+        p.botPlan = escape?.path || []; p.botEscaping = true;
+        return p.botPlan.length ? this.botSteer(p, p.botPlan[0]) : {};
+      }
+      p.botEscaping = false;
+      const current = this.cell(p.x, p.y), enemies = this.players.filter(other => other.id !== p.id && other.alive);
+      const enemyCells = new Set(enemies.map(other => this.cell(other.x, other.y)));
+      const blast = this.blastCells(this.botBomb(p));
+      const canAttack = p.effect !== 6 && this.terrain[current] === 0 && !this.bombAt(current) && this.bombs.filter(b => b.owner === p.id).length < p.bombs;
+      const useful = blast.some(c => this.terrain[c] === 2 || enemyCells.has(c));
+      if (canAttack && useful && this.tick >= (p.botBombAt || 0) && !Object.keys(this.botSteer(p, current)).length) {
+        const escape = this.botEscape(p, this.botBomb(p));
+        if (escape && this.placeBomb(p)) {
+          p.botPlan = escape; p.botEscaping = true; p.botBombAt = this.tick + difficulty.attack;
+          return this.botSteer(p, p.botPlan[0]);
+        }
+      }
+      // Prefer useful pickups and attack positions. Rock clearing also favors
+      // the opponent's direction, so the computer eventually pursues a player.
+      let best = null, bestScore = -Infinity;
+      for (const node of routes) {
+        if (!node.path.length || !this.botSafe(node.position, hazards, node.time, Infinity)) continue;
+        const item = this.terrain[node.cell];
+        let score = 0;
+        if (item === 4 && p.effect !== null) score += 180;
+        if (item === 5 || item === 6) score += 130;
+        if (item === 3) score += 15;
+        const cells = this.blastCells(this.botBomb(p, node.cell));
+        const rocks = cells.filter(c => this.terrain[c] === 2).length;
+        const distance = Math.min(...enemies.map(other => Math.abs(other.x - node.position.x) + Math.abs(other.y - node.position.y))) / TILE;
+        if (p.effect !== 6 && this.bombs.filter(b => b.owner === p.id).length < p.bombs) {
+          score += rocks * difficulty.rock * 10;
+          if (cells.some(c => enemyCells.has(c))) score += 180 + difficulty.hunt * 5;
+        }
+        score -= node.time * 1.1 + distance * difficulty.hunt;
+        // With no bomb capacity or the no-bombs pickup, keep moving between
+        // reachable centers; do not repeatedly select the current rock tile.
+        if (node.cell === p.botPrevious) score -= 35;
+        if (score > bestScore) { best = node; bestScore = score; }
+      }
+      if (best) { p.botPrevious = current; p.botPlan = best.path; }
+      return p.botPlan.length ? this.botSteer(p, p.botPlan[0]) : {};
     }
     step(inputs = []) {
       if (this.state === 'ready') {

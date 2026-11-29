@@ -1,0 +1,70 @@
+{
+  "source": "Dynakillers.xex",
+  "sha256": "f9844de98945ba3f047292c5640031394d68cb5af4f4766f196566250dd8569f",
+  "spawn_tiles": {
+    "2": [
+      [
+        0,
+        0
+      ],
+      [
+        19,
+        11
+      ]
+    ],
+    "3": [
+      [
+        0,
+        0
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        19,
+        11
+      ]
+    ]
+  },
+  "original_input_dispatch": {
+    "two_joysticks": {
+      "$A6EC": true,
+      "$A771": false,
+      "$A7F8": false
+    },
+    "third_keyboard": {
+      "$A6EC": true,
+      "$A771": true,
+      "$A7F8": false
+    },
+    "third_console_keys": {
+      "$A6EC": true,
+      "$A771": false,
+      "$A7F8": true
+    }
+  },
+  "original_movement_pixels_after_each_pal_tick": {
+    "right": [
+      0,
+      2,
+      2,
+      4,
+      4,
+      6,
+      6,
+      8
+    ],
+    "down": [
+      0,
+      2,
+      2,
+      4,
+      4,
+      6,
+      6,
+      8
+    ]
+  },
+  "scope": "Selected original routines only; not proof of whole-game equivalence."
+}

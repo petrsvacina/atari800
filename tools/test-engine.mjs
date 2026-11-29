@@ -32,6 +32,11 @@ test('All eight original maps have 240 cells, three-player spawns and safe exits
     for (const cell of [0, 1, 20, 18, 19, 39, 200, 220, 221, 219, 238, 239]) assert.equal(game.terrain[cell], 0);
   }
 });
+test('Two-player starts use opposite corners, as in XEX A399-A3C1', () => {
+  const g = make();
+  assert.equal(g.players[0].x, 8); assert.equal(g.players[0].y, 8);
+  assert.equal(g.players[1].x, 312); assert.equal(g.players[1].y, 184);
+});
 test('Bomb capacity, leaving a newly placed bomb and blocking re-entry', () => {
   const g = make(), p = g.players[0];
   assert(g.placeBomb(p)); assert(!g.placeBomb(p));
@@ -64,7 +69,7 @@ test('A blast triggers a neighboring bomb and its own rays', () => {
   assert(g.flames.some(f => f.cells.includes(110)));
 });
 test('Simultaneous deaths are a draw and cannot award a phantom winner', () => {
-  const g = make({ rounds: 1 }); g.players[1].x = g.players[0].x;
+  const g = make({ rounds: 1 }); g.players[1].x = g.players[0].x; g.players[1].y = g.players[0].y;
   g.flames.push({ cells: [0], until: 10 }); g.step();
   assert(g.players.every(p => !p.alive));
   for (let i = 0; i < 40; i++) g.step();

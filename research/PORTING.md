@@ -38,7 +38,7 @@ Potřebuje místní `atari800` s ladicím monitorem. Emulátor je pouze vývojov
 | `$A4C6–$A4EA` | Dvě barevné vrstvy postav; šest řádků hlavy a šest řádků nohou |
 | `$A9A1–$AA4C` | Bonusy; maximálně 10 současných bomb a síla plamene 19 včetně středu |
 | `$AC13–$AC4B` | Zápalnice 150 / 75 PAL snímků; síla plamene a vlastník |
-| `$ACC3 / $AD97` | Zapálení výbuchu, když zbývá 20 snímků: běžná zápalnice do výbuchu tedy 130/50 = 2,6 s |
+| `$ACC3 / $AD97` | Zapálení výbuchu, když zbývá 20 snímků: zápalnice do výbuchu tedy 130 / 55 PAL snímků, 2,6 / 1,1 s |
 | `$AE2E–$AE92` | Zastavení o zeď/kámen/bombu, bonus pod kamenem a zapálení další bomby |
 | `$AE95` | Síla včetně středu; před krokem do dalšího pole se dekrementuje |
 | `$B095–$B0A8` | Ukazatele na osm zvukových samplů, hranice `$3000,$3AFF,$4090,$4BFF,$5470,$6108,$68FF,$7558,$7ED0` |
@@ -47,6 +47,8 @@ Potřebuje místní `atari800` s ladicím monitorem. Emulátor je pouze vývojov
 Web používá pevné simulační kroky 50 Hz. Náhodnost generuje `Math.random`, neduplikuje generátor POKEY. Efekty mají 30 sekund; některé původní čítače mohou mít nepatrně jinou délku. Kolize jsou nově napsané geometrické testy, ne překlad instrukce po instrukci. Web nemá simulaci 6502, ANTIC, GTIA ani POKEY.
 
 ## Limity ověření
+
+Kontrola původních rutin a oprava doplňkového CPU z 29. 11. 2026 je popsaná v [dynakillers/AUDIT-20261129.md](dynakillers/AUDIT-20261129.md). Opravené startovní pozice pro dva hráče jsou doložené původní rutinou. Nová AI je výslovně doplněk webu, nikoli původní herní mechanismus. Další níže uvedené limity zůstávají platné.
 
 Původní program byl spuštěný a zastavovaný v hlavním menu i inicializovaném herním stavu v headless Atari800. Získaná data a adresy jsou potvrzené jeho monitorem. Nebyl vizuálně odehraný celý originál a neproběhlo snímkové srovnání obou implementací. Barevná paleta je odhad, zvuková data jsou původní, ale Web Audio není obvod POKEY a má jiné filtrování. Hudba je doplněná jako předem vyrenderovaná nahrávka, viz níže.
 

@@ -120,6 +120,9 @@ def main():
     elif kind == 'archon-board-panels':
         assert set(d['changed']) == {'hry/archon/' + f for f in ('index.html', 'game.js', 'style.css')}
         assert set(d['added']) == {'hry/archon/board-panels.js'}
+    elif kind == 'dynakillers-cpu':
+        assert set(d['changed']) == {'hry/dynakillers/' + f for f in ('index.html', 'engine.js', 'game.js', 'i18n.js')}
+        assert not d['added']
     elif kind == 'game-layout-release':
         assert set(d['changed']) == {
             *['hry/' + game + '/' + name for game in ('shift', 'neverending-story')
@@ -198,7 +201,8 @@ def main():
     record = backup / 'release.json'; record.write_text(json.dumps(d, indent=2) + '\n')
     exact(SITE, d['old'], preserved)
     affected = set(d['added']) | set(d['changed'])
-    game_id = ('archon' if kind == 'archon-board-panels' else
+    game_id = ('dynakillers' if kind == 'dynakillers-cpu' else
+               'archon' if kind == 'archon-board-panels' else
                'rescue-on-fractalus' if kind in ('fractalus-release', 'fractalus-logo') else
                'robbo' if kind == 'robbo-release' else
                'mission-shark' if kind == 'shark-release' else
