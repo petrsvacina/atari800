@@ -1,0 +1,146 @@
+{
+  "release": "20261129T224547Z",
+  "sourceCommit": "1a6529fbb3e79011eb24072200c3cb39da5433a0",
+  "tlsValidated": true,
+  "responsesVerified": 19,
+  "dynakillersCSEN": true,
+  "newVersionedAssets": true,
+  "bothCatalogsUnchanged": true,
+  "modernArchonUnchanged": true,
+  "musicRangeVerified": true,
+  "responses": [
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/",
+      "status": 200,
+      "sha256": "53dd7e20291f430c0f12ece24c21f28d9bb76cd79874ee338b05de5b4b70015b",
+      "bytes": 7174,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/?lang=en",
+      "status": 200,
+      "sha256": "53dd7e20291f430c0f12ece24c21f28d9bb76cd79874ee338b05de5b4b70015b",
+      "bytes": 7174,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/index.html",
+      "status": 200,
+      "sha256": "53dd7e20291f430c0f12ece24c21f28d9bb76cd79874ee338b05de5b4b70015b",
+      "bytes": 7174,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/engine.js",
+      "status": 200,
+      "sha256": "30a10a635f1ff311b79889c268b6bdef88e0a649a1486227bcdfeff321a14ead",
+      "bytes": 16949,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/engine.js?v=20261129-cpu",
+      "status": 200,
+      "sha256": "30a10a635f1ff311b79889c268b6bdef88e0a649a1486227bcdfeff321a14ead",
+      "bytes": 16949,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/game.js",
+      "status": 200,
+      "sha256": "029f2ced772c31aea13b4ce4ad0a944fed0815fa4a58f634f69d96a3c6c18aeb",
+      "bytes": 19340,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/game.js?v=20261129-cpu",
+      "status": 200,
+      "sha256": "029f2ced772c31aea13b4ce4ad0a944fed0815fa4a58f634f69d96a3c6c18aeb",
+      "bytes": 19340,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/i18n.js",
+      "status": 200,
+      "sha256": "1b1f7ee5da010df0c70a6f55731a9816ac8df40049a19a2e8fffc99c2dcbaf9f",
+      "bytes": 10373,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/i18n.js?v=20261129-cpu",
+      "status": 200,
+      "sha256": "1b1f7ee5da010df0c70a6f55731a9816ac8df40049a19a2e8fffc99c2dcbaf9f",
+      "bytes": 10373,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/audio.js",
+      "status": 200,
+      "sha256": "68d9e6b86072dda6f42db1a4f9619f8231a6503f5e9ff160a7419c7c0aa56974",
+      "bytes": 4743,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/assets/original-data.js",
+      "status": 200,
+      "sha256": "43f5f565e50958c2da3a9d05e5cf26cf4b15d17afe701d35b52078aad264cec1",
+      "bytes": 34844,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/style.css",
+      "status": 200,
+      "sha256": "392289a1b981a6a7131771140236474ce837602a56b0b67b264f17b37efc0ce3",
+      "bytes": 10298,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/",
+      "status": 200,
+      "sha256": "f60e7f1bf1276d9573887cf543e7ccb3d5edc037a4de6af1ea3eb4de7794d66e",
+      "bytes": 25419,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/en/",
+      "status": 200,
+      "sha256": "1f9150682c21c38b4b0f3b2debd5d8718582958bc73295c91db98642aecdca37",
+      "bytes": 25579,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://archon.gmork.cz/index.html",
+      "status": 200,
+      "sha256": "0a598bc17262a4a47994589a5086d556ce3568cc6660e1ad02ed4462d0f5c92d",
+      "bytes": 10796,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://archon.gmork.cz/game.js",
+      "status": 200,
+      "sha256": "9c7499dc98a81f4b3ca386d938046b316ca64a626465c1a5242569f9d850758c",
+      "bytes": 58008,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://archon.gmork.cz/style.css",
+      "status": 200,
+      "sha256": "019973d7117a9937005dd5508371ad000d0d736952fae9112f415598700765c5",
+      "bytes": 26231,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://archon.gmork.cz/version.json",
+      "status": 200,
+      "sha256": "29183225f0d701fe7dca96cb96e47b7176f065891d33e407ce3907384b7ff5fa",
+      "bytes": 121,
+      "mime": "application/json"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/dynakillers/assets/music/ingame.mp3",
+      "status": 206,
+      "sha256": "71d973ccc0e23d166a9ce886e4618ec2c486013eb3b24582e0d9db0b55a82f5c",
+      "bytes": 32,
+      "mime": "audio/mpeg"
+    }
+  ]
+}

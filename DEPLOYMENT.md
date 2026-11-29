@@ -1,6 +1,35 @@
 # Nasazení portálu
 
-## Aktuální veřejné vydání — panely klasického Archonu
+## Aktuální veřejné vydání — Dynakillers, CPU a obtížnosti
+
+- Vydání `20261129T224547Z`, zdrojový commit
+  `1a6529fbb3e79011eb24072200c3cb39da5433a0` na `origin/main`.
+- Hra: <https://atari800.gmork.cz/hry/dynakillers/>, anglicky s `?lang=en`.
+  Zachované režimy pro dva i tři lidi. Webový CPU má volby Pohodová,
+  Normální a Těžká, dokončuje cestu do středu polí, kontroluje celý obrys
+  postavy vůči plamenům, řetězové zápalnice a dosažitelný úkryt před bombou.
+  Vyhledává soupeře a nezůstává stát při bonusovém zákazu bomb.
+- Start druhého hráče ve hře pro dva je v protějším dolním rohu, doložený
+  rutinou původního XEX. CPU je uživatelem schválený doplněk webové hry;
+  **celý port zatím není prokázaný jako 1:1**. Rozdíly a limity jsou v
+  `research/dynakillers/AUDIT-20261129.md` a `research/PORTING.md`.
+- Změněny pouze `engine.js`, `game.js`, `i18n.js` a `index.html` Dynakillers.
+  **260 ostatních veřejných souborů portálu zůstalo bytově shodných**,
+  stejně jako všech 61 souborů samostatného moderního Archonu.
+- Ověřená úplná záloha před nasazením:
+  `/root/atari800-backups/20261129T224547Z/site-before.tar.gz`.
+  Inventáře, hashe archivu a zálohy a výsledek publikace jsou v
+  `research/dynakillers/release-20261129T224547Z.json`.
+- Serverové HTTPS ověřilo všech 264 souborů, 17 katalogových/herních cest,
+  anglickou hru, verzované prostředky a 15 Range požadavků. Nezávislé
+  veřejné HTTPS ověřilo 19 odpovědí včetně nových skriptů, obou katalogů,
+  hudebního Range a moderního Archonu; viz `public-https-20261129T224547Z.json`.
+- Prošlo 12 kontrol enginu, 10 CPU scénářů včetně 96 zápasů a 414 170 kroků,
+  803 kontrol překladů a 12 kontrol sestavení portálu. Žádné zastavení živého
+  CPU na 250 snímků v této sadě. Uživatel schválil místní hratelnost před
+  nasazením; nový ruční průchod produkcí a fyzický mobil/gamepad nebyly testované.
+
+## Předchozí veřejné vydání — panely klasického Archonu
 
 - Vydání `20261127T160736Z`, zdrojový commit
   `f6a6f367f7dd80755181015337edc2191d8aa843` na `origin/main`.
