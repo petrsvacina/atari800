@@ -1,0 +1,202 @@
+{
+  "release": "20261202T144408Z",
+  "sourceCommit": "764b7dd1ccb6d33a14f783780e39ad4d3d083aa0",
+  "tlsValidated": true,
+  "responsesVerified": 27,
+  "threeGamesCSEN": true,
+  "newVersionedStylesheets": true,
+  "bothCatalogsUnchanged": true,
+  "gameScriptsUnchanged": true,
+  "modernArchonUnchanged": true,
+  "responses": [
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/",
+      "status": 200,
+      "sha256": "bce71cfa2c00ebef617cc9ad6bbc0e4dd9fbab5e85c5b33d73c0e31a661009a0",
+      "bytes": 5559,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/?lang=en",
+      "status": 200,
+      "sha256": "bce71cfa2c00ebef617cc9ad6bbc0e4dd9fbab5e85c5b33d73c0e31a661009a0",
+      "bytes": 5559,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/index.html",
+      "status": 200,
+      "sha256": "bce71cfa2c00ebef617cc9ad6bbc0e4dd9fbab5e85c5b33d73c0e31a661009a0",
+      "bytes": 5559,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/style.css",
+      "status": 200,
+      "sha256": "4144e2d7a9287e00d100d62cfe35216aa2097e6d15acd7bf21e75d6c572b5e1f",
+      "bytes": 7117,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/style.css?v=20261202-fullscreen",
+      "status": 200,
+      "sha256": "4144e2d7a9287e00d100d62cfe35216aa2097e6d15acd7bf21e75d6c572b5e1f",
+      "bytes": 7117,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/game.js",
+      "status": 200,
+      "sha256": "4e85d56bdf55b2ab0b69247584cb7ea5e35806eee6753c68ba5c8585d9aed1f7",
+      "bytes": 6544,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/river-raid/engine.js",
+      "status": 200,
+      "sha256": "264e4b8ba3fa398230ecf2f924c5a3897dc5ae3754fbe218bc5510fed6a7e1eb",
+      "bytes": 13008,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/",
+      "status": 200,
+      "sha256": "7708f95c07f1026f6c76c073cabd39815365e7bbfefbad49e9c02253241908c2",
+      "bytes": 5542,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/?lang=en",
+      "status": 200,
+      "sha256": "7708f95c07f1026f6c76c073cabd39815365e7bbfefbad49e9c02253241908c2",
+      "bytes": 5542,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/index.html",
+      "status": 200,
+      "sha256": "7708f95c07f1026f6c76c073cabd39815365e7bbfefbad49e9c02253241908c2",
+      "bytes": 5542,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/style.css",
+      "status": 200,
+      "sha256": "bad92fc1c65521375ffa280665717bb5546f9fd38a062e9dd60b587db7a01b2c",
+      "bytes": 7997,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/style.css?v=20261202-fullscreen",
+      "status": 200,
+      "sha256": "bad92fc1c65521375ffa280665717bb5546f9fd38a062e9dd60b587db7a01b2c",
+      "bytes": 7997,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/game.js",
+      "status": 200,
+      "sha256": "5186f463914f78d89a813644e9bd0c5605bf628bdaad1bc676f89aaf0b519915",
+      "bytes": 6256,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/hero/engine.js",
+      "status": 200,
+      "sha256": "28db8298cefd899811e9904c84ee8f31d9b6a48bb74f0c8d782d0fe884e78d4c",
+      "bytes": 19222,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/",
+      "status": 200,
+      "sha256": "49c78db95cf4b9b4d1af8701eb8143d92357d2bbda2bbd64cbb3324ac8808406",
+      "bytes": 6159,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/?lang=en",
+      "status": 200,
+      "sha256": "49c78db95cf4b9b4d1af8701eb8143d92357d2bbda2bbd64cbb3324ac8808406",
+      "bytes": 6159,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/index.html",
+      "status": 200,
+      "sha256": "49c78db95cf4b9b4d1af8701eb8143d92357d2bbda2bbd64cbb3324ac8808406",
+      "bytes": 6159,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/style.css",
+      "status": 200,
+      "sha256": "b9d84514218ee7187786899f2a16ecc031205286d139351c35d2e2ec58d5f2c1",
+      "bytes": 8224,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/style.css?v=20261202-fullscreen",
+      "status": 200,
+      "sha256": "b9d84514218ee7187786899f2a16ecc031205286d139351c35d2e2ec58d5f2c1",
+      "bytes": 8224,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/game.js",
+      "status": 200,
+      "sha256": "76b042a7870df8d4543c214930273c277f73900e9ff1494fbfc28696d07f7b65",
+      "bytes": 7352,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/hry/boulder-dash/engine.js",
+      "status": 200,
+      "sha256": "7f5ab8ae080d3e7c76e29106b46ce246e5cfab923569632eaf6e9eb41be39abc",
+      "bytes": 14773,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://atari800.gmork.cz/",
+      "status": 200,
+      "sha256": "f60e7f1bf1276d9573887cf543e7ccb3d5edc037a4de6af1ea3eb4de7794d66e",
+      "bytes": 25419,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://atari800.gmork.cz/en/",
+      "status": 200,
+      "sha256": "1f9150682c21c38b4b0f3b2debd5d8718582958bc73295c91db98642aecdca37",
+      "bytes": 25579,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://archon.gmork.cz/index.html",
+      "status": 200,
+      "sha256": "0a598bc17262a4a47994589a5086d556ce3568cc6660e1ad02ed4462d0f5c92d",
+      "bytes": 10796,
+      "mime": "text/html"
+    },
+    {
+      "url": "https://archon.gmork.cz/game.js",
+      "status": 200,
+      "sha256": "9c7499dc98a81f4b3ca386d938046b316ca64a626465c1a5242569f9d850758c",
+      "bytes": 58008,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "https://archon.gmork.cz/style.css",
+      "status": 200,
+      "sha256": "019973d7117a9937005dd5508371ad000d0d736952fae9112f415598700765c5",
+      "bytes": 26231,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://archon.gmork.cz/version.json",
+      "status": 200,
+      "sha256": "29183225f0d701fe7dca96cb96e47b7176f065891d33e407ce3907384b7ff5fa",
+      "bytes": 121,
+      "mime": "application/json"
+    }
+  ]
+}

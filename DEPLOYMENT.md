@@ -1,6 +1,36 @@
 # Nasazení portálu
 
-## Aktuální veřejné vydání — Dynakillers, CPU a obtížnosti
+## Aktuální veřejné vydání — větší fullscreen tří her
+
+- Vydání `20261202T144408Z`, zdrojový commit
+  `764b7dd1ccb6d33a14f783780e39ad4d3d083aa0` na `origin/main`.
+- [River Raid](https://atari800.gmork.cz/hry/river-raid/),
+  [H.E.R.O.](https://atari800.gmork.cz/hry/hero/) a
+  [Boulder Dash](https://atari800.gmork.cz/hry/boulder-dash/) ve fullscreenu
+  nemají pevný strop šířky 1100 / 1000 px. Obraz využívá zbývající plochu
+  mezi lištami, zachovává poměr stran a místo pro ovládání.
+  Úprava CSS zahrnuje standardní i WebKit fullscreen selektor.
+- Změněny pouze HTML a CSS uvedených tří her, s verzí stylesheetu
+  `20261202-fullscreen`. **258 ostatních souborů portálu je bytově shodných**,
+  včetně pravidel, časování, obrazových a zvukových dat i JavaScriptu her.
+  Všech 61 souborů samostatného moderního Archonu je také beze změny.
+- Ověřená úplná záloha před nasazením:
+  `/root/atari800-backups/20261202T144408Z/site-before.tar.gz`.
+  Kontrolní součty, inventáře a výsledek publikace jsou v
+  `research/portal-layout/release-20261202T144408Z.json`.
+- Serverové HTTPS ověřilo všech 264 souborů, 17 katalogových/herních cest,
+  anglické varianty všech tří her, verzované prostředky a 15 Range požadavků.
+  Nezávislé veřejné HTTPS ověřilo dalších 27 odpovědí včetně CSS s novou
+  verzí, nezměněných skriptů, obou katalogů a moderního Archonu; viz
+  `research/portal-layout/public-https-20261202T144408Z.json`.
+- Prošlo 12 kontrol sestavení portálu. Místní stránka River Raidu se
+  zobrazila v Edge, ale dokončení ručního fullscreen testu blokovala
+  nedostupnost browser hostu a selhání nativního ovládání. Uživatel úpravu
+  schválil k vydání s tímto uvedeným limitem. Nový ruční test Safari,
+  fyzického telefonu a skutečné fullscreen geometrie nebyl dokončený.
+  Lokální testovací server na portu 8765 byl po kontrole vypnutý.
+
+## Předchozí veřejné vydání — Dynakillers, CPU a obtížnosti
 
 - Vydání `20261129T224547Z`, zdrojový commit
   `1a6529fbb3e79011eb24072200c3cb39da5433a0` na `origin/main`.
