@@ -123,6 +123,11 @@ def main():
     elif kind == 'dynakillers-cpu':
         assert set(d['changed']) == {'hry/dynakillers/' + f for f in ('index.html', 'engine.js', 'game.js', 'i18n.js')}
         assert not d['added']
+    elif kind == 'fullscreen-scale':
+        assert set(d['changed']) == {'hry/' + game + '/' + name
+                                    for game in ('river-raid', 'hero', 'boulder-dash')
+                                    for name in ('index.html', 'style.css')}
+        assert not d['added']
     elif kind == 'game-layout-release':
         assert set(d['changed']) == {
             *['hry/' + game + '/' + name for game in ('shift', 'neverending-story')
@@ -209,7 +214,12 @@ def main():
                'fred' if kind == 'fred-release' else
                'neverending-story-2' if kind == 'neverstory2-release' else
                'shift' if kind in ('shift-release', 'shift-header') else 'neverending-story')
-    game_ids = ('shift', 'neverending-story', 'karateka') if kind == 'game-layout-release' else (game_id,)
+    if kind == 'game-layout-release':
+        game_ids = ('shift', 'neverending-story', 'karateka')
+    elif kind == 'fullscreen-scale':
+        game_ids = ('river-raid', 'hero', 'boulder-dash')
+    else:
+        game_ids = (game_id,)
     tail = [*[f'hry/{game}/index.html' for game in game_ids], 'en/index.html', 'index.html']
     order = sorted(affected - set(tail)) + [name for name in tail if name in affected]
     try:
